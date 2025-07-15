@@ -1,0 +1,1 @@
+mosquitto_sub -h mqtt4.beatcorp.io -p 1883 -t beat/booth/X6999/ml_to_center
