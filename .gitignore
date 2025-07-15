@@ -15,13 +15,20 @@ venv/
 test/
 guro_left/
 guro_right/
+
 cenan_left/data/left/
 cenan_left/data/visa/*
 cenan_left/data/weekend_data_left/
 cenan_left/databackup/
 cenan_left/runs/*
+cenan_left/output/*
+cenan_left/output_img_anomaly/*
+cenan_left/output_img_normal/*
 
 cenan_right/data/visa/*
 cenan_right/data/weekend_data_right/
 cenan_right/data_backup/
 cenan_right/runs/*
+cenan_right/output/*
+cenan_right/output_img_anomaly/*
+cenan_right/output_img_normal/*
