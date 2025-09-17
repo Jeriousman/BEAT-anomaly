@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 import paho.mqtt.client as mqtt
 
 # XML 설정 로드
-tree = ET.parse('/home/sdt/worksapce/mlmv/anomaly/cenan_left/conf.xml')
+tree = ET.parse('/home/sdt/workspace/mlmv/anomaly/cenan_left/conf.xml')
 root = tree.getroot()
 BROKER = root.find('mqtt_url').text
 PORT = int(root.find('port').text)

@@ -1,0 +1,11 @@
+[Unit]
+Description=Runs the Data Sending Script every 5 minutes
+
+[Timer]
+## 5분마다 실행되도록 설정  예시 -> *:*:0/3 = 매시간 매분에 0초에 시작하여 3초 간격으로 
+OnCalendar=*:0/5:00
+## persistent=true: 시스템이 재부팅되거나 꺼져 있는 동안 놓친 실행이 있다면 부팅 후 바로 실행
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,3 +1,5 @@
+##hojun_venv
+
 timm==0.8.15dev0 
 mmselfsup 
 pandas 
@@ -19,5 +21,6 @@ FrEIA
 adeval 
 fvcore==0.1.5.post20221221
 paho-mqtt
-
-
+xmltodict
+argparse
+albumentations

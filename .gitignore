@@ -3,32 +3,50 @@
 __pycache__
 *.pyc
 
+_collect_dataset/
+1/
+2/
 
-1/*
-2/*
 anomaly/
 ader/
 dataset_1300/
 dataset_1300_strict/
 dataset_before/
+
+##venv
 venv/
 test/
 guro_left/
 guro_right/
+hojun_venv/
 
-cenan_left/data/left/
-cenan_left/data/visa/*
-cenan_left/data/weekend_data_left/
+
+
+##left side model
+!cenan_left/
+cenan_left/300e_abnormal/
+cenan_left/300e_normal/
+
 cenan_left/databackup/
-cenan_left/runs/*
-cenan_left/output/*
-cenan_left/output_img_anomaly/*
-cenan_left/output_img_normal/*
+cenan_left/data/beat_anomaly_manual/
+cenan_left/data/beat_data_collection/
+cenan_left/data/visa/
+cenan_left/output/
+cenan_left/output_img_normal/
+cenan_left/output_img_anomaly/
+cenan_left/runs/
 
-cenan_right/data/visa/*
-cenan_right/data/weekend_data_right/
+
+##right side model
+!cenan_right/
+cenan_right/data/beat_anomaly_manual/
+cenan_right/data/beat_data_collection/
+cenan_right/data/visa/
 cenan_right/data_backup/
-cenan_right/runs/*
-cenan_right/output/*
-cenan_right/output_img_anomaly/*
-cenan_right/output_img_normal/*
+cenan_right/output/
+cenan_right/output_img_normal/
+cenan_right/output_img_anomaly/
+cenan_right/runs/
+
+left_mask.jpg
+right_mask.jpg

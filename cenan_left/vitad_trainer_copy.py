@@ -25,7 +25,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s', file
 logger = logging.getLogger(__name__)
 
 # XML 설정 로드
-tree = ET.parse('/home/sdt/worksapce/mlmv/anomaly/cenan_left/conf.xml')
+tree = ET.parse('/home/sdt/workspace/mlmv/anomaly/cenan_left/conf.xml')
 root = tree.getroot()
 booth_id = root.find('booth_id').text
 mqtt_host = root.find('mqtt_url').text
@@ -43,7 +43,7 @@ def mqtt_publish(booth_id, topic, host, port, anomaly_flag):
 
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     
-    with open('/home/sdt/worksapce/mlmv/anomaly/cenan_left/received_message.json', 'r') as f:
+    with open('/home/sdt/workspace/mlmv/anomaly/cenan_left/received_message.json', 'r') as f:
         received_message = json.load(f)
         
     # 기본 응답 메시지
@@ -111,7 +111,7 @@ class ViTADTrainer(BaseTrainer):
         def run_ptz_capture(cam_num):
             try:
                 subprocess.run(
-                    ['python', '/home/sdt/worksapce/mlmv/ptz_capture_cam12.py', '--cam_num', cam_num],
+                    ['python', '/home/sdt/workspace/mlmv/ptz_capture_cam12.py', '--cam_num', cam_num],
                     check=True
                 )
                 print("스크립트 실행 완료")

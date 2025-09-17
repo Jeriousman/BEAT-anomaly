@@ -1,1 +1,2 @@
+#!/bin/bash
 mosquitto_pub -h mqtt4.beatcorp.io -p 1883 -t beat/booth/X6999/booth_to_ml -m '{"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}'

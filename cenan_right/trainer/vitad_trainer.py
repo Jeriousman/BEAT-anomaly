@@ -18,14 +18,14 @@ from ._base_trainer import BaseTrainer
 from . import TRAINER
 from util.metric import get_evaluator
 import subprocess
-
+import matplotlib.pyplot as plt
 # 로깅 설정
 log_file = "inference.log"
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s', filename=log_file, filemode='a')
 logger = logging.getLogger(__name__)
 
 # XML 설정 로드
-tree = ET.parse('/home/sdt/worksapce/mlmv/anomaly/cenan_right/conf.xml')
+tree = ET.parse('/home/sdt/workspace/mlmv/anomaly/cenan_right/conf.xml')
 root = tree.getroot()
 booth_id = root.find('booth_id').text
 mqtt_host = root.find('mqtt_url').text
@@ -43,7 +43,7 @@ def mqtt_publish(booth_id, topic, host, port, anomaly_flag):
 
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     
-    with open('/home/sdt/worksapce/mlmv/anomaly/cenan_right/received_message.json', 'r') as f:
+    with open('/home/sdt/workspace/mlmv/anomaly/cenan_right/received_message.json', 'r') as f:
         received_message = json.load(f)
         
     # 기본 응답 메시지
@@ -111,7 +111,7 @@ class ViTADTrainer(BaseTrainer):
         def run_ptz_capture(cam_num):
             try:
                 subprocess.run(
-                    ['python', '/home/sdt/worksapce/mlmv/ptz_capture_cam12.py', '--cam_num', cam_num],
+                    ['python', '/home/sdt/workspace/mlmv/ptz_capture_cam12.py', '--cam_num', cam_num],
                     check=True
                 )
                 print("스크립트 실행 완료")
@@ -129,6 +129,7 @@ class ViTADTrainer(BaseTrainer):
                 print("폴더에 이미지 파일이 없습니다.")
                 return []
             sorted_files = sorted(files, key=os.path.getmtime, reverse=True)
+            # return sorted_files
             return sorted_files[:num_files]
 
         def preprocess_image(image_path):
@@ -150,12 +151,18 @@ class ViTADTrainer(BaseTrainer):
                 # 이상 영역 중심을 점으로 그리기
                 for point in test_points:
                     x, y = int(point["coord"][0]), int(point["coord"][1])
-                    result = cv2.pointPolygonTest(np.array(corner_points, np.int32), (x, y), False)
-                    color = (0, 0, 255) if result >= 0 else (0, 255, 0)  # 빨강 or 초록
+
+                    in_outer = cv2.pointPolygonTest(np.array(corner_points[0], np.int32), (x, y), False) >= 0
+                    # color = (0, 0, 255) if result >= 0 else (0, 255, 0)  # 빨강 or 초록
+                    out_hole = cv2.pointPolygonTest(np.array(corner_points[1], np.int32), (x, y), False) < 0
+                    # color = (0, 0, 255) if out_hole >= 0 else (0, 255, 0)  # 빨강 or 초록
+                    if in_outer and out_hole:
+                        color = (0, 0, 255) 
+                    else:
+                        color = (0, 255, 0)  # 빨강 or 초록
 
                     # 🔵 중심점
                     cv2.circle(reference_image, (x, y), 10, color, -1)
-
                     # 🟥 박스
                     if "bbox" in point:
                         x_min, y_min, x_max, y_max = point["bbox"]
@@ -196,24 +203,103 @@ class ViTADTrainer(BaseTrainer):
             # contour_array = np.array(corner_points, dtype=np.int32)
             # print(contour_array)
 
-            # 마스크 영역에서 이상 여부 판단하기
-            image_path = "./data/beat_mask/mask.jpg"
-            mask = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
-            contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            largest_contour = max(contours, key=cv2.contourArea)
-            corner_points = largest_contour.reshape(-1, 2)
-            contour_array = np.array(corner_points, dtype=np.int32)
+            # # 마스크 영역에서 이상 여부 판단하기
+            # image_path = "./data/beat_mask/mask.jpg"
+            # mask = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
+            # contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            # largest_contour = max(contours, key=cv2.contourArea)
+            # corner_points = largest_contour.reshape(-1, 2)
+            # contour_array = np.array(corner_points, dtype=np.int32)
 
-            # 이상 영역 탐지 마스킹 영역을 다각형으로 그리기
-            cv2.drawContours(reference_image, [largest_contour], -1, (255, 0, 0), thickness=3)
+            # # 이상 영역 탐지 마스킹 영역을 다각형으로 그리기
+            # cv2.drawContours(reference_image, [largest_contour], -1, (255, 0, 0), thickness=3)
+
+            # Load the mask image (binary: 0 or 255)
+            mask = cv2.imread("/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat_mask/mask.jpg", cv2.IMREAD_GRAYSCALE)
+            # plt.imshow(mask)
+            # mask = cv2.imread("./data/beat_mask/mask.jpg", cv2.IMREAD_GRAYSCALE)
+
+            # Threshold to ensure binary image
+            _, thresh = cv2.threshold(mask, 127, 255, cv2.THRESH_BINARY)
+            
+
+            # Find contours with hierarchy
+            contours, hierarchy = cv2.findContours(thresh, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+
+            # hierarchy: [ [next, prev, child, parent], ... ]
+            hierarchy = hierarchy[0]  # shape: (n, 4)
+
+            # Find the largest outer contour
+            outer_contours = []
+            inner_contours = []
+
+            for i, h in enumerate(hierarchy):
+                parent = h[3]
+                area = cv2.contourArea(contours[i])
+                if area < 100:  # 작은 노이즈 제거 (픽셀 수 기준 조절 가능)
+                    continue
+
+                if parent == -1:
+                    outer_contours.append((i, area))  # 외곽
+                else:
+                    inner_contours.append((i, area))  # 구멍 (자식 contour)
+
+            # 면적 기준으로 외곽 contour 1개, 구멍 1개 선택
+            outer_index = max(outer_contours, key=lambda x: x[1])[0]
+            # inner_index = max(inner_contours, key=lambda x: x[1])[0]
+
+            outer_contour = contours[outer_index]
+            # print(f"outer_contour: {outer_contour}")
+            inner_contour_0 = contours[0]
+            inner_contour_1 = contours[1]
+            inner_contour_2 = contours[2]
+            # print(f"inner_contour: {inner_contour}")
+
+            # 결과 이미지 준비
+            ref_img_path = "/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat/Right_PTZcam_image.jpg"
+            reference_image = cv2.imread(ref_img_path, cv2.IMREAD_COLOR)
+
+
+            # 그리기 (외곽은 파랑, 구멍은 빨강)
+            cv2.drawContours(reference_image, contours, outer_index, (255, 0, 0), thickness=3)
+            cv2.drawContours(reference_image, contours, 1, (255, 0, 0), thickness=3) 
+            cv2.drawContours(reference_image, contours, 2, (255, 0, 0), thickness=3)
+            cv2.drawContours(reference_image, contours, 3, (255, 0, 0), thickness=3)
+            plt.imshow(cv2.cvtColor(reference_image, cv2.COLOR_BGR2RGB))
+            corner_points = [outer_contour, inner_contour_0, inner_contour_1, inner_contour_2]
+
+
+            # is_any_point_inside = False
+            # for point in test_points:
+            #     point_int = (int(point["coord"][0]), int(point["coord"][1]))
+            #     confidence = point["confidence"]
+
+            #     result = cv2.pointPolygonTest(contour_array, point_int, False)
+            #     if result >= 0:
+            #         if confidence > threshold: #확실한 이상일 때에만 실행
+            #             print(f'이상 영역 중심 좌표: {point_int} | 평균 confidence: {confidence:.4f}')
+            #             logger.info(f"[Detect] Point: {point_int} | Confidence: {confidence:.4f}")
+            #             is_any_point_inside = True
 
             is_any_point_inside = False
             for point in test_points:
                 point_int = (int(point["coord"][0]), int(point["coord"][1]))
                 confidence = point["confidence"]
+                ## 결과 판단 (외곽 사각형 안 & 구멍 안에 있는지 확인)
+                in_outer = cv2.pointPolygonTest(outer_contour, point_int, False) >= 0
+                # out_hole = cv2.pointPolygonTest(inner_contour, point_int, False) < 0
 
-                result = cv2.pointPolygonTest(contour_array, point_int, False)
-                if result >= 0:
+                ##https://chatgpt.com/c/68c7a18e-1e20-832e-b218-2345e0d6b9bf
+                out_hole = True
+                for ic in [inner_contour_0, inner_contour_1, inner_contour_2]:
+                    if cv2.pointPolygonTest(ic, point_int, False) >= 0:
+                        out_hole = False  # 구멍 안에 들어갔으면 False
+                        break
+
+
+                # result = cv2.pointPolygonTest(contour_array, point_int, False)
+                if in_outer and out_hole:
+                # if result >= 0:
                     if confidence > threshold: #확실한 이상일 때에만 실행
                         print(f'이상 영역 중심 좌표: {point_int} | 평균 confidence: {confidence:.4f}')
                         logger.info(f"[Detect] Point: {point_int} | Confidence: {confidence:.4f}")
@@ -323,13 +409,17 @@ class ViTADTrainer(BaseTrainer):
         setup_temp_dir(self)
 
         folder_path = 'data/beat'
-        threshold = 0.059 #천안 버전:0.059
+        # threshold = 0.059 #천안 버전:0.059
+        # threshold = 0.095 #천안 버전:0.059
+        threshold = 0.095 #천안 버전:0.059
+
+
 
         # run_ptz_capture(cam_num='2') #실제 사진 캡쳐
 
         num_files = 1
-        # latest_images = get_latest_images(folder_path, num_files=num_files)
-        latest_images = get_latest_images(folder_path, num_files=2)
+        latest_images = get_latest_images(folder_path, num_files=num_files)
+        # latest_images = get_latest_images(folder_path, num_files=1)
         if not latest_images:
             return None
         

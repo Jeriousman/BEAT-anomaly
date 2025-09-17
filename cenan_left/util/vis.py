@@ -21,11 +21,11 @@ def vis_rgb_gt_amp(img_paths, imgs, img_masks, anomaly_maps, method, root_out, d
         specific_root = '/'.join(needed_parts)
         img_num = parts[-1].split('.')[0]
 
-        out_dir = f'{root_out}/{method}/{specific_root}'
-        os.makedirs(out_dir, exist_ok=True)
-        img_path = f'{out_dir}/{img_num}_img.png'
-        img_ano_path = f'{out_dir}/{img_num}_amp.png'
-        mask_path = f'{out_dir}/{img_num}_mask.png'
+        # out_dir = f'{root_out}/{method}/{specific_root}'
+        os.makedirs(root_out, exist_ok=True)
+        img_path = f'{root_out}/{img_num}_img.png'
+        img_ano_path = f'{root_out}/{img_num}_amp.png'
+        mask_path = f'{root_out}/{img_num}_mask.png'
 
         mean = torch.tensor([0.485, 0.456, 0.406], device=img.device)
         std = torch.tensor([0.229, 0.224, 0.225], device=img.device)
