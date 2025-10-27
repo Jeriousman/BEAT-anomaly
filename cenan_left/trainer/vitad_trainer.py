@@ -307,6 +307,7 @@ class ViTADTrainer(BaseTrainer):
             원본 이미지에 박스와 중심점을 표시하고 부스 내부에 이상이 있는지 판단합니다.
             """
             binary_mask = (np.mean(anomaly_map, axis=0) > threshold).astype(np.float32)
+            print("anomaly_map stats:", np.min(anomaly_map), np.max(anomaly_map), np.mean(anomaly_map))
             indices = np.argwhere(binary_mask > 0)
             
             if len(indices) == 0:
@@ -430,12 +431,15 @@ class ViTADTrainer(BaseTrainer):
         setup_temp_dir(self)
 
         folder_path = 'data/beat'
-        # threshold = 0.095 #천안 버전:0.059
-        threshold = 0.092 #천안 버전:0.059
-
+        # threshold = 0.092 #천안 버전:0.059
+        # threshold = 0.075 #천안 버전:0.059
+        threshold = 0.08 #천안 버전:0.059
+        from glob import glob
+        len(glob(f"{folder_path}/*"))
         # run_ptz_capture(cam_num='1') #실제 사진 캡쳐
 
-        num_files = 1
+        # num_files = 1
+        num_files = len(glob(f"{folder_path}/*"))
         latest_images = get_latest_images(folder_path, num_files=num_files)
         if not latest_images:
             return None

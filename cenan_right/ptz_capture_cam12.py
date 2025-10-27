@@ -16,12 +16,14 @@ args = parser.parse_args()
 if args.cam_num == 1:
     cam_ip = '192.168.254.4'
     pan, tilt, zoom = 300, 665, 10  # 기본값 설정
-    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat'
+    # dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat'
+    dir_path = '/home/sdt/workspace/mlmv/anomaly/anomaly_data_20250925/left'
     # dir_path = '/home/sdt/workspace/mlmv/anomaly/_collect_dataset/1'
 elif args.cam_num == 2:
     cam_ip = '192.168.254.7'
     pan, tilt, zoom = 3020, 655, 10  # 기본값 설정
-    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat'
+    # dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat'
+    dir_path = '/home/sdt/workspace/mlmv/anomaly/anomaly_data_20250925/right'
     # dir_path = '/home/sdt/workspace/mlmv/anomaly/_collect_dataset/2'
 else:
     raise ValueError("Invalid camera number. Choose 1 or 2.")
@@ -79,9 +81,9 @@ def set_ptz(pan, tilt, zoom):
 # 이미지 다운로드 함수
 def download_image(pan, tilt, zoom):
     now = datetime.now()
-    # formatted_time = now.strftime("%Y%m%d-%H%M%S") + f"-{now.microsecond // 1000:03d}"
-    # filename = f"{formatted_time}_cam{args.cam_num}-{pan}-{tilt}-{zoom}.jpg"
-    filename = 'Right_PTZcam_image.jpg'
+    formatted_time = now.strftime("%Y%m%d-%H%M%S") + f"-{now.microsecond // 1000:03d}"
+    filename = f"{formatted_time}_cam{args.cam_num}-{pan}-{tilt}-{zoom}.jpg"
+    # filename = 'Right_PTZcam_image.jpg'
     print(filename)
     print('====================================')
 
