@@ -148,7 +148,7 @@ class ViTADTrainer(BaseTrainer):
             비정상 이미지는 output_img_anomaly 폴더에, 정상 이미지는 output_img_normal 폴더에 저장합니다.
             """
             if is_any_point_inside:
-                print('is_any_point_inside:')
+                # print('is_any_point_inside:')
 
                 # 이상 영역 중심을 점으로 그리기
                 for point in test_points:
@@ -180,7 +180,7 @@ class ViTADTrainer(BaseTrainer):
                 print(f"이상 영역 시각화: {anomaly_output_path}")
 
             else:
-                print('OUTSIDE')
+                # print('OUTSIDE')
                 # 이상 영역이 없으면 점을 찍지 않은 원본 이미지를 output_img_normal 폴더에 저장
                 normal_output_path = os.path.join(output_dir[1], output_filename)
                 cv2.imwrite(normal_output_path, reference_image)
