@@ -148,6 +148,8 @@ class ViTADTrainer(BaseTrainer):
             비정상 이미지는 output_img_anomaly 폴더에, 정상 이미지는 output_img_normal 폴더에 저장합니다.
             """
             if is_any_point_inside:
+                print('is_any_point_inside:')
+
                 # 이상 영역 중심을 점으로 그리기
                 for point in test_points:
                     x, y = int(point["coord"][0]), int(point["coord"][1])
@@ -178,6 +180,7 @@ class ViTADTrainer(BaseTrainer):
                 print(f"이상 영역 시각화: {anomaly_output_path}")
 
             else:
+                print('OUTSIDE')
                 # 이상 영역이 없으면 점을 찍지 않은 원본 이미지를 output_img_normal 폴더에 저장
                 normal_output_path = os.path.join(output_dir[1], output_filename)
                 cv2.imwrite(normal_output_path, reference_image)
@@ -189,6 +192,8 @@ class ViTADTrainer(BaseTrainer):
             테스트 포인트 중 하나라도 내부에 있는지 확인 후 결과를 시각화합니다.
             """
             reference_image = cv2.imread(reference_image_path, cv2.IMREAD_COLOR)
+            # reference_image = cv2.imread("/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat/20250925-132728-924_cam2-3020-655-10.jpg", cv2.IMREAD_COLOR)
+            
             if reference_image is None:
                 raise ValueError("참조 이미지를 로드할 수 없습니다. 경로를 확인하세요.")
             
@@ -249,15 +254,20 @@ class ViTADTrainer(BaseTrainer):
             # inner_index = max(inner_contours, key=lambda x: x[1])[0]
 
             outer_contour = contours[outer_index]
+            
             # print(f"outer_contour: {outer_contour}")
-            inner_contour_0 = contours[0]
-            inner_contour_1 = contours[1]
-            inner_contour_2 = contours[2]
+            inner_contour_0 = contours[1]
+            inner_contour_1 = contours[2]
+            inner_contour_2 = contours[3]
+            # outer_contour.shape
+            # inner_contour_0.shape
+            # inner_contour_1.shape
+            # inner_contour_2.shape
             # print(f"inner_contour: {inner_contour}")
 
-            # 결과 이미지 준비
-            ref_img_path = "/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat/Right_PTZcam_image.jpg"
-            reference_image = cv2.imread(ref_img_path, cv2.IMREAD_COLOR)
+            # # 결과 이미지 준비
+            # ref_img_path = "/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat/Right_PTZcam_image.jpg"
+            # reference_image = cv2.imread(ref_img_path, cv2.IMREAD_COLOR)
 
 
             # 그리기 (외곽은 파랑, 구멍은 빨강)
@@ -265,7 +275,7 @@ class ViTADTrainer(BaseTrainer):
             cv2.drawContours(reference_image, contours, 1, (255, 0, 0), thickness=3) 
             cv2.drawContours(reference_image, contours, 2, (255, 0, 0), thickness=3)
             cv2.drawContours(reference_image, contours, 3, (255, 0, 0), thickness=3)
-            plt.imshow(cv2.cvtColor(reference_image, cv2.COLOR_BGR2RGB))
+            # plt.imshow(cv2.cvtColor(reference_image, cv2.COLOR_BGR2RGB))
             corner_points = [outer_contour, inner_contour_0, inner_contour_1, inner_contour_2]
 
 
@@ -280,30 +290,58 @@ class ViTADTrainer(BaseTrainer):
             #             print(f'이상 영역 중심 좌표: {point_int} | 평균 confidence: {confidence:.4f}')
             #             logger.info(f"[Detect] Point: {point_int} | Confidence: {confidence:.4f}")
             #             is_any_point_inside = True
+            # import pickle
+            # # 파일을 'rb' (read binary) 모드로 엽니다.
+            # with open('/home/sdt/workspace/mlmv/anomaly/point_inf.pkl', 'rb') as file:
+            #     # pickle.load(파일 객체)
+            #     loaded_data = pickle.load(file)
+
 
             is_any_point_inside = False
             for point in test_points:
                 point_int = (int(point["coord"][0]), int(point["coord"][1]))
+
+                ##checking inference points
+                # reference_image = cv2.circle(img=reference_image, center=(int(point["coord"][0]), int(point["coord"][1])), radius=3, color=(0, 255, 0), thickness=-1)
+
+                # with open('/home/sdt/workspace/mlmv/anomaly/point_inf.pkl', 'wb') as file:
+                #     # pickle.dump(저장할 객체, 파일 객체)
+                #     pickle.dump(point, file)
+
                 confidence = point["confidence"]
                 ## 결과 판단 (외곽 사각형 안 & 구멍 안에 있는지 확인)
+                ## in_outer: 외곽 컨투어 안에 있는지 (0 이상이면 안에 있음 True)
                 in_outer = cv2.pointPolygonTest(outer_contour, point_int, False) >= 0
+                # print(outer_contour)
+                # print(point_int)
+                ## in_outer가 True 면 외곽컨투어 안에 있다는 뜻
                 # out_hole = cv2.pointPolygonTest(inner_contour, point_int, False) < 0
 
                 ##https://chatgpt.com/c/68c7a18e-1e20-832e-b218-2345e0d6b9bf
-                out_hole = True
+                out_hole = True  ##out_hole 가 True 면 구멍 밖에 있다는 뜻
                 for ic in [inner_contour_0, inner_contour_1, inner_contour_2]:
                     if cv2.pointPolygonTest(ic, point_int, False) >= 0:
+                        # print('point가 구멍 안에 있음')
+                        # reference_image = cv2.circle(img=reference_image, center=(int(point["coord"][0]), int(point["coord"][1])), radius=3, color=(0, 255, 0), thickness=-1)
                         out_hole = False  # 구멍 안에 들어갔으면 False
-                        break
-
-
+                    else:
+                        out_hole = True
+                
+                # print(f"in_outer: {in_outer}")
+                # print(f"out_hole: {out_hole}")
+                # print("==========================")                
+                    
                 # result = cv2.pointPolygonTest(contour_array, point_int, False)
-                if in_outer and out_hole:
+                if in_outer==True and out_hole==True: ## 이물질이 외곽 안에 있고 구멍 밖에 있을 때
+                    # reference_image = cv2.circle(img=reference_image, center=(int(point["coord"][0]), int(point["coord"][1])), radius=3, color=(0, 255, 0), thickness=-1)
+                    # cv2.imwrite('/home/sdt/workspace/mlmv/anomaly/point_inf.png', reference_image)
                 # if result >= 0:
                     if confidence > threshold: #확실한 이상일 때에만 실행
                         print(f'이상 영역 중심 좌표: {point_int} | 평균 confidence: {confidence:.4f}')
                         logger.info(f"[Detect] Point: {point_int} | Confidence: {confidence:.4f}")
                         is_any_point_inside = True
+
+            # cv2.imwrite('/home/sdt/workspace/mlmv/anomaly/point_inzzf.png', reference_image)            
 
             # 모든 이상 영역 중심 좌표를 그리기
             visualize_and_save(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
@@ -315,10 +353,13 @@ class ViTADTrainer(BaseTrainer):
             원본 이미지에 박스와 중심점을 표시하고 부스 내부에 이상이 있는지 판단합니다.
             """
             binary_mask = (np.mean(anomaly_map, axis=0) > threshold).astype(np.float32)
+            print("anomaly_map stats:", np.min(anomaly_map), np.max(anomaly_map), np.mean(anomaly_map))
+
             indices = np.argwhere(binary_mask > 0)
+            # print(indices)
             
             if len(indices) == 0:
-                print("=> 0: 부스 내부가 깨끗합니다.")
+                print("=> 0: 부스 내부가 깨끗합니다. 화면내에 디텍딩 된 것이 하나도 없습니다.")
                 return 0
             else:
                 labeled_array, num_features = label(binary_mask)
@@ -411,13 +452,16 @@ class ViTADTrainer(BaseTrainer):
         folder_path = 'data/beat'
         # threshold = 0.059 #천안 버전:0.059
         # threshold = 0.095 #천안 버전:0.059
-        threshold = 0.095 #천안 버전:0.059
+        threshold = 0.092 #천안 버전:0.059
 
+        from glob import glob
+        
 
 
         # run_ptz_capture(cam_num='2') #실제 사진 캡쳐
 
-        num_files = 1
+        # num_files = 1
+        num_files = len(glob(f"{folder_path}/*"))
         latest_images = get_latest_images(folder_path, num_files=num_files)
         # latest_images = get_latest_images(folder_path, num_files=1)
         if not latest_images:
