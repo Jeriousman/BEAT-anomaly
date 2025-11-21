@@ -37,51 +37,51 @@ topic = root.find('topic_output').text
 # 메시지 파일 불러오기
 
 
-# MQTT 전송 함수 publish = 데이터를 beat측으로 보내는 함수
-def mqtt_publish(booth_id, topic, host, port, anomaly_flag):
-    client = mqtt.Client()
-    client.connect(host, port)
-    client.loop_start()
+# # MQTT 전송 함수 publish = 데이터를 beat측으로 보내는 함수
+# def mqtt_publish(booth_id, topic, host, port, anomaly_flag):
+#     client = mqtt.Client()
+#     client.connect(host, port)
+#     client.loop_start()
 
-    now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+#     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     
-    with open('/home/sdt/workspace/mlmv/anomaly/cenan_left/received_message.json', 'r') as f:
-        received_message = json.load(f)
+#     with open('/home/sdt/workspace/mlmv/anomaly/cenan_left/received_message.json', 'r') as f:
+#         received_message = json.load(f)
         
-    # 기본 응답 메시지
-    message = {
-        "uuid": received_message.get("uuid", ""),
-        "booth_id": booth_id,
-        "type": received_message.get("type", "booth_check"),
-        "value": str(anomaly_flag),
-        "datetime": now
-    }
+#     # 기본 응답 메시지
+#     message = {
+#         "uuid": received_message.get("uuid", ""),
+#         "booth_id": booth_id,
+#         "type": received_message.get("type", "booth_check"),
+#         "value": str(anomaly_flag),
+#         "datetime": now
+#     }
 
-    try:
-        # MQTT 메시지 전송 전에 성공 여부 설정
-        message["result_code"] = "2000"
-        message["description"] = "부스 이물감지를 성공하였습니다."
-        messageJson = json.dumps(message, ensure_ascii=False)
+#     try:
+#         # MQTT 메시지 전송 전에 성공 여부 설정
+#         message["result_code"] = "2000"
+#         message["description"] = "부스 이물감지를 성공하였습니다."
+#         messageJson = json.dumps(message, ensure_ascii=False)
 
-        result = client.publish(topic, messageJson, 1)
-        success = result.rc == mqtt.MQTT_ERR_SUCCESS
+#         result = client.publish(topic, messageJson, 1)
+#         success = result.rc == mqtt.MQTT_ERR_SUCCESS
 
-        if not success:
-            message["result_code"] = "3000"
-            message["description"] = "부스 이물감지를 실패하였습니다."
-            messageJson = json.dumps(message, ensure_ascii=False)
+#         if not success:
+#             message["result_code"] = "3000"
+#             message["description"] = "부스 이물감지를 실패하였습니다."
+#             messageJson = json.dumps(message, ensure_ascii=False)
 
-        logger.info(f"[MQTT Publish] Booth: {booth_id} | Topic: {topic} | Message: {messageJson} | Success: {success}")
+#         logger.info(f"[MQTT Publish] Booth: {booth_id} | Topic: {topic} | Message: {messageJson} | Success: {success}")
 
-    except Exception as e:
-        message["result_code"] = "3000"
-        message["description"] = "부스 이물감지를 실패하였습니다."
-        messageJson = json.dumps(message, ensure_ascii=False)
-        logger.error(f"[MQTT Error] {str(e)}")
+#     except Exception as e:
+#         message["result_code"] = "3000"
+#         message["description"] = "부스 이물감지를 실패하였습니다."
+#         messageJson = json.dumps(message, ensure_ascii=False)
+#         logger.error(f"[MQTT Error] {str(e)}")
 
-    finally:
-        client.loop_stop()
-        client.disconnect()
+#     finally:
+#         client.loop_stop()
+#         client.disconnect()
 
 
 @TRAINER.register_module
@@ -419,8 +419,8 @@ class ViTADTrainer(BaseTrainer):
             logger.info(f"[Inference Info] Booth: {booth_id} | Time: {inference_time} | Model: {self.model_name} | Checkpoint: {self.checkpoint_path} | Inference result: {anomaly_flag}")
             
             # MQTT 메시지 발행 (결과 기록 포함)
-            mqtt_publish(booth_id, topic, mqtt_host, port, anomaly_flag)
-            mqtt_publish(booth_id, topic, mqtt_host, port, anomaly_flag)
+            # mqtt_publish(booth_id, topic, mqtt_host, port, anomaly_flag)
+            # mqtt_publish(booth_id, topic, mqtt_host, port, anomaly_flag)
 
 
         """

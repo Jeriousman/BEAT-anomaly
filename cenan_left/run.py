@@ -11,6 +11,7 @@ from trainer import get_trainer
 import subprocess
 import traceback
 from datetime import datetime
+import pickle
 warnings.filterwarnings("ignore")
 
 #(수정)----------------------------------------------------------------------
@@ -90,12 +91,15 @@ def on_message(client, userdata, msg):
         print(anomaly_flag_right)
         anomaly_flag_center = trainer_center.run()
         print(anomaly_flag_center)
-        # print(anomaly_flag_left)
-        if anomaly_flag_left ==1 or anomaly_flag_right == 1 or anomaly_flag_center == 1:
+
+        if anomaly_flag_left == 1 or anomaly_flag_right == 1 or anomaly_flag_center == 1:
             final_anomaly_flag = 1
         elif anomaly_flag_left == 0 and anomaly_flag_right == 0 and anomaly_flag_center == 0:
             final_anomaly_flag = 0
         mqtt_publish(booth_id, topic, mqtt_host, port, final_anomaly_flag)
+        with open("/home/sdt/workspace/mlmv/anomaly/zaz.pkl", "wb") as f:
+            pickle.dump(final_anomaly_flag, f)
+    
 
     except Exception as e:
         print("❌ Error during inference:", e)
@@ -232,3 +236,10 @@ def main():
     
 if __name__ == '__main__':
     main()
+
+
+
+
+    # import pickle
+    # with open("/home/sdt/workspace/mlmv/anomaly/zaz.pkl", "rb") as f:
+    #     loaded = pickle.load(f)

@@ -5,8 +5,11 @@ from util.net import get_timepc
 
 
 def get_cfg_left(opt_terminal):
-	# print(f"opt_terminal: {opt_terminal}")
+	opt_terminal.cfg_path_left = "configs/vitad/vitad_visa_left.py"
 	opt_terminal.cfg_path_left = opt_terminal.cfg_path_left.split('.')[0].replace('/', '.')
+	opt_terminal.cfg_path_right = None
+	opt_terminal.cfg_path_center = None
+
 	dataset_lib = importlib.import_module(opt_terminal.cfg_path_left)
 	cfg = dataset_lib.cfg()
 	# cfg = dataset_lib.cfg().__dict__
@@ -44,7 +47,10 @@ def get_cfg_left(opt_terminal):
 
 
 def get_cfg_right(opt_terminal):
+	opt_terminal.cfg_path_right = "configs/vitad/vitad_visa_right.py"
 	opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+	opt_terminal.cfg_path_left = None
+	opt_terminal.cfg_path_center = None
 	dataset_lib = importlib.import_module(opt_terminal.cfg_path_right)
 	cfg = dataset_lib.cfg()
 	# cfg = dataset_lib.cfg().__dict__
@@ -82,7 +88,11 @@ def get_cfg_right(opt_terminal):
 
 
 def get_cfg_center(opt_terminal):
+	opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_left.py"
+	# opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_center.py"
 	opt_terminal.cfg_path_center = opt_terminal.cfg_path_center.split('.')[0].replace('/', '.')
+	opt_terminal.cfg_path_right = None
+	opt_terminal.cfg_path_left = None
 	dataset_lib = importlib.import_module(opt_terminal.cfg_path_center)
 	cfg = dataset_lib.cfg()
 	# cfg = dataset_lib.cfg().__dict__

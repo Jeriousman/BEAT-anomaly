@@ -12,21 +12,21 @@ ader/
 dataset_1300/
 dataset_1300_strict/
 dataset_before/
-
+25_11_21_data/
 ##venv
 venv/
 test/
 guro_left/
 guro_right/
 hojun_venv/
-
-
-
+25_11_17_test_Data/
+cenan_left_copy/
+cenan_right/output_img_anomaly_copy/
 ##left side model
 !cenan_left/
 cenan_left/300e_abnormal/
 cenan_left/300e_normal/
-
+cenan_right/data/
 cenan_left/databackup/
 cenan_left/data/beat_anomaly_manual/
 cenan_left/data/beat_data_collection/
