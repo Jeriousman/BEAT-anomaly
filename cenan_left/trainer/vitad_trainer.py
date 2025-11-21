@@ -380,6 +380,8 @@ class ViTADTrainer(BaseTrainer):
                 else:
                     print("=> 0: 부스 내부가 깨끗합니다.")
                     return 0
+        
+
 
         def run_inference(self, preprocessed_image, latest_images):
             """
@@ -420,6 +422,8 @@ class ViTADTrainer(BaseTrainer):
             
             # MQTT 메시지 발행 (결과 기록 포함)
             mqtt_publish(booth_id, topic, mqtt_host, port, anomaly_flag)
+            return anomaly_flag
+
 
 
         """
@@ -443,7 +447,7 @@ class ViTADTrainer(BaseTrainer):
         latest_images = get_latest_images(folder_path, num_files=num_files)
         if not latest_images:
             return None
-        
+        result = 0 # 기본값 설정 (정상)
         results = []
         for image_path in latest_images:
             print("#################################################################################################")
@@ -453,5 +457,5 @@ class ViTADTrainer(BaseTrainer):
             logger.info(f"[Target] Image_path: {image_path}")
             preprocessed_image = preprocess_image(image_path)
             result = run_inference(self, preprocessed_image, [image_path])
-            results.append(result)
-        return results
+            # results.append(result)
+        return result

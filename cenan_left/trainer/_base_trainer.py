@@ -241,7 +241,9 @@ class BaseTrainer():
         if self.cfg.mode in ['train']:
             self.train()
         elif self.cfg.mode in ['test']:
-            self.test()
+            result = self.test()
+            return result
         else:
             raise NotImplementedError
+        
 
