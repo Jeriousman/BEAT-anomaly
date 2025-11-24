@@ -213,14 +213,14 @@ def main():
     #     raise NotImplementedError("trainer 객체에 infer(input_data) 함수가 필요합니다.")
 
     # MQTT 클라이언트 설정------------------------------------------------------------------
-    if cfg_left.mode == "train" or cfg_left.mode == "test":
+    if cfg_right.mode == "train" or cfg_right.mode == "test":
         # print('Left trainer in test:', trainer_left)
         # print('Right trainer in test:', trainer_right)
         # print('Center trainer in test:', trainer_center)
         trainer_left.run()
         trainer_right.run()
         trainer_center.run()
-    elif cfg_left.mode == "infer":
+    elif cfg_right.mode == "infer":
         cfg_left.mode = "test"
         cfg_right.mode = "test"
         cfg_center.mode = "test"
@@ -231,7 +231,7 @@ def main():
         print("🚀 MQTT Listening started...")
         client.loop_forever()
     else:
-        print("❌ Unknown mode:", cfg_left.mode)
+        print("❌ Unknown mode:", cfg_right.mode)
 	# ---------------------------------------------------------------------------------
     
 if __name__ == '__main__':

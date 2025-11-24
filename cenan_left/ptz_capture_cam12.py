@@ -13,18 +13,24 @@ parser.add_argument("--cam_num", type=int, default=1, help="PTZ camera number, 1
 args = parser.parse_args()
 
 # 카메라 설정
-if args.cam_num == 1:
+if args.cam_num == 1: ## Left PTZ
     cam_ip = '192.168.254.4'
     pan, tilt, zoom = 300, 665, 10  # 기본값 설정
-    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat'
+    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat_left'
     # dir_path = '/home/sdt/workspace/mlmv/anomaly/_collect_dataset/1'
-elif args.cam_num == 2:
+elif args.cam_num == 2: ## Right PTZ
     cam_ip = '192.168.254.7'
     pan, tilt, zoom = 3020, 655, 10  # 기본값 설정
-    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat'
+    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat_right'
     # dir_path = '/home/sdt/workspace/mlmv/anomaly/_collect_dataset/2'
+
+elif args.cam_num == 3:  ## Center PTZ
+    cam_ip = '192.168.254.8' 
+    pan, tilt, zoom = 1625, 580, 10  # 기본값 설정 <<<<<<<<<<< 무조건 수정해야됨!!!!!
+    dir_path = '/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat_center'
+
 else:
-    raise ValueError("Invalid camera number. Choose 1 or 2.")
+    raise ValueError("Invalid camera number. Choose 1, 2, or 3.")
 
 username = "admin"
 password = "sdt_beat"
@@ -81,7 +87,7 @@ def download_image(pan, tilt, zoom):
     now = datetime.now()
     # formatted_time = now.strftime("%Y%m%d-%H%M%S") + f"-{now.microsecond // 1000:03d}"
     # filename = f"{formatted_time}_cam{args.cam_num}-{pan}-{tilt}-{zoom}.jpg"
-    filename = 'Left_PTZcam_image.jpg'
+    filename = 'ptz_image.jpg'
     print(filename)
     print('====================================')
 
@@ -96,7 +102,7 @@ def download_image(pan, tilt, zoom):
     os.system(f'wget --user={username} --password={password} {cap_url} -O {dir_path}/{filename}')
 
 # PTZ 변경될 우려를 대비
-def set_and_verify_ptz(pan, tilt, zoom, wait_time=3):
+def set_and_verify_ptz(pan, tilt, zoom, wait_time=5):
     """
     PTZ 설정 후 설정 값을 출력하고, 반영될 시간을 기다립니다.
     """
