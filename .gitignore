@@ -26,7 +26,7 @@ cenan_right/output_img_anomaly_copy/
 !cenan_left/
 cenan_left/300e_abnormal/
 cenan_left/300e_normal/
-cenan_right/data/
+cenan_left/data/
 cenan_left/databackup/
 cenan_left/data/beat_anomaly_manual/
 cenan_left/data/beat_data_collection/
@@ -39,6 +39,7 @@ cenan_left/runs/
 
 ##right side model
 !cenan_right/
+cenan_right/data/
 cenan_right/data/beat_anomaly_manual/
 cenan_right/data/beat_data_collection/
 cenan_right/data/visa/
@@ -50,3 +51,19 @@ cenan_right/runs/
 
 left_mask.jpg
 right_mask.jpg
+
+!coffee_booth_anomaly/
+coffee_booth_anomaly/300e_abnormal/
+coffee_booth_anomaly/300e_normal/
+coffee_booth_anomaly/databackup/
+coffee_booth_anomaly/data/beat_anomaly_manual/
+coffee_booth_anomaly/data/beat_data_collection/
+coffee_booth_anomaly/data/visa/
+coffee_booth_anomaly/output/
+coffee_booth_anomaly/output_img_normal/
+cenan_coffee_booth_anomalyleft/output_img_anomaly/
+coffee_booth_anomaly/runs/
+coffee_booth_anomaly/data/beat_original/
+coffee_booth_anomaly/data/dayeonhojun/
+coffee_booth_anomaly/output_img_anomaly/
+coffee_booth_anomaly/output_img_normal/

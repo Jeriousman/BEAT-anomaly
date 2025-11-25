@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>   
+<conf version="1.0" xml:lang="en">
+     <booth_id>X6999</booth_id>
+     <mqtt_url>mqtt4.beatcorp.io</mqtt_url>
+     <port>1883</port>
+          <topic_input>beat/booth/X6999/booth_to_ml</topic_input>
+          <topic_output>beat/booth/X6999/ml_to_center</topic_output>
+</conf>

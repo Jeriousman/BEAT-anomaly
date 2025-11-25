@@ -28,9 +28,6 @@ from timm.utils import dispatch_clip_grad
 class BaseTrainer():
     def __init__(self, cfg):
         self.cfg = cfg
-        print(f"self.cfg.cfg_path_left: {self.cfg.cfg_path_left}")
-        print(f"self.cfg.cfg_path_right: {self.cfg.cfg_path_right}")
-        print(f"self.cfg.cfg_path_center: {self.cfg.cfg_path_center}")
         self.master, self.logger, self.writer = cfg.master, cfg.logger, cfg.writer
         self.local_rank, self.rank, self.world_size = cfg.local_rank, cfg.rank, cfg.world_size
         log_msg(self.logger, '==> Running Trainer: {}'.format(cfg.trainer.name))
@@ -244,9 +241,7 @@ class BaseTrainer():
         if self.cfg.mode in ['train']:
             self.train()
         elif self.cfg.mode in ['test']:
-            result = self.test()
-            return result
+            self.test()
         else:
             raise NotImplementedError
-        
 
