@@ -110,6 +110,8 @@ def set_and_verify_ptz(pan, tilt, zoom, wait_time=5):
     print(f"현재 위치:", get_ptz_status())
     print(f"설정할 위치: Pan={pan}, Tilt={tilt}, Zoom={zoom}")
 
+
+
     # PTZ 설정
     set_ptz(pan, tilt, zoom)
 
@@ -121,7 +123,8 @@ def set_and_verify_ptz(pan, tilt, zoom, wait_time=5):
 def main():
     try:
         # 초기 PTZ 설정
-        set_and_verify_ptz(pan, tilt, zoom)
+        
+        # set_and_verify_ptz(pan, tilt, zoom)
 
         # 주기적으로 이미지 캡처
         print("이미지 캡처를 시작합니다.")
@@ -132,7 +135,6 @@ def main():
             if current_pan == pan and current_tilt == tilt and current_zoom == zoom:
                 download_image(pan, tilt, zoom)
                 # time.sleep(3)
-
                 # 1번만 실행
                 break
             else:

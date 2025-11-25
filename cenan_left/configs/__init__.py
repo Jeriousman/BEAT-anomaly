@@ -43,6 +43,7 @@ def get_cfg_left(opt_terminal):
 					cfg_ghost.__setattr__(k, Namespace())
 				cfg_ghost = cfg_ghost.__dict__[k]
 	cfg.task_start_time = get_timepc()
+	print("PTZ left model is activated!")
 	return cfg
 
 
@@ -84,11 +85,12 @@ def get_cfg_right(opt_terminal):
 					cfg_ghost.__setattr__(k, Namespace())
 				cfg_ghost = cfg_ghost.__dict__[k]
 	cfg.task_start_time = get_timepc()
+	print("PTZ right model is activated!")
 	return cfg
 
 
 def get_cfg_center(opt_terminal):
-	opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_left.py"
+	opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_center.py"
 	# opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_center.py"
 	opt_terminal.cfg_path_center = opt_terminal.cfg_path_center.split('.')[0].replace('/', '.')
 	opt_terminal.cfg_path_right = None
@@ -126,6 +128,7 @@ def get_cfg_center(opt_terminal):
 					cfg_ghost.__setattr__(k, Namespace())
 				cfg_ghost = cfg_ghost.__dict__[k]
 	cfg.task_start_time = get_timepc()
+	print("PTZ center model is activated!")
 	return cfg
 
 

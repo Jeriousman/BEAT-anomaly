@@ -97,8 +97,8 @@ def on_message(client, userdata, msg):
         elif anomaly_flag_left == 0 and anomaly_flag_right == 0 and anomaly_flag_center == 0:
             final_anomaly_flag = 0
         mqtt_publish(booth_id, topic, mqtt_host, port, final_anomaly_flag)
-        with open("/home/sdt/workspace/mlmv/anomaly/zaz.pkl", "wb") as f:
-            pickle.dump(final_anomaly_flag, f)
+        # with open("/home/sdt/workspace/mlmv/anomaly/zaz.pkl", "wb") as f:
+        #     pickle.dump(final_anomaly_flag, f)
     
 
     except Exception as e:
@@ -175,7 +175,7 @@ def main():
 	# parser.add_argument('-c', '--cfg_path', default='configs/invad_mvtec_debug.py')
     parser.add_argument('-cl', '--cfg_path_left', default='configs/vitad/vitad_visa_left.py')
     parser.add_argument('-cr', '--cfg_path_right', default='configs/vitad/vitad_visa_right.py')
-    parser.add_argument('-cc', '--cfg_path_center', default='configs/vitad/vitad_visa_left.py')
+    parser.add_argument('-cc', '--cfg_path_center', default='configs/vitad/vitad_visa_center.py')
     parser.add_argument('-m', '--mode', default='train', choices=['train', 'test', 'infer'])
     parser.add_argument('--sleep', type=int, default=-1)
     parser.add_argument('--memory', type=int, default=-1)

@@ -158,14 +158,37 @@ class ViTADTrainer(BaseTrainer):
                 for point in test_points:
                     x, y = int(point["coord"][0]), int(point["coord"][1])
                     # print(f"length of corner_points: {len(corner_points)}")
-                    if self.cfg.cfg_path_center:
+                    if self.cfg.cfg_path_right:
+                        in_outer = cv2.pointPolygonTest(np.array(corner_points[0], np.int32), (x, y), False) >= 0 ##corner_points[0] = 외곽 컨투어
+
+                        in_any_hole = False
+                        for mask_idx in range(len(corner_points)):
+                        # color = (0, 0, 255) if result >= 0 else (0, 255, 0)  # 빨강 or 초록
+                            if mask_idx == 0:
+                                continue  # 외곽 컨투어는 이미 확인했으므로 건너뜀
+                            elif cv2.pointPolygonTest(np.array(corner_points[mask_idx], np.int32), (x, y), False) >= 0: ##0보다 크거나 같으면, True로 나올거고, 그 말은 구멍안에 있다는 뜻이다.
+                                in_any_hole = True
+                                break
+                                ## out_hole이 true면, 구멍안에 있지 않다. (밖에 있다), false면 구멍 안에 있다.
+                        # print(f'인아우터 {in_outer}')
+                        # print(f'아웃홀 {out_hole}')
+                        # color = (0, 0, 255) if out_hole >= 0 else (0, 255, 0)  # 빨강 or 초록
+                        if in_outer and not in_any_hole: ## 이물질이 외곽 안에 있고 구멍 밖에 있을 때
+                            color = (0, 0, 255) 
+                        else:
+                            color = (0, 255, 0)  ## 이물질이 외곽 밖에 있거나 구멍 안에 있을 때
+
+
+                    elif self.cfg.cfg_path_center:
                         for contour in corner_points:
                             in_mask = cv2.pointPolygonTest(np.array(contour, np.int32), (x, y), False) >= 0 ##안에 있어야 우리가 원하는 이상 영역
                         if in_mask:
                             color = (0, 0, 255) 
                         else:
                             color = (0, 255, 0)  # 빨강 or 초록
-                    else:
+
+                            
+                    elif self.cfg.cfg_path_left:
                         in_outer = cv2.pointPolygonTest(np.array(corner_points[0], np.int32), (x, y), False) >= 0
                         # color = (0, 0, 255) if result >= 0 else (0, 255, 0)  # 빨강 or 초록
                         out_hole = cv2.pointPolygonTest(np.array(corner_points[1], np.int32), (x, y), False) < 0 ## 0보다 작으면 (-1이면) 바깥에 있다는 뜻
@@ -186,6 +209,7 @@ class ViTADTrainer(BaseTrainer):
                         # confidence 텍스트 (선택)
                         cv2.putText(reference_image, f"{point['confidence']:.3f}",
                                     (x_min, y_min - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
+                        
                 if self.cfg.cfg_path_left:
                     anomaly_output_path = os.path.join(f"/home/sdt/workspace/mlmv/anomaly/cenan_left/data/inf_result/beat_left/{output_dir[0]}", output_filename)
                     cv2.imwrite(anomaly_output_path, reference_image)
@@ -229,34 +253,6 @@ class ViTADTrainer(BaseTrainer):
             if reference_image is None:
                 raise ValueError("참조 이미지를 로드할 수 없습니다. 경로를 확인하세요.")
             
-            # # 전체 영역에서 이상 여부 판단하기
-            # reference_height, reference_width = reference_image.shape[:2]
-            # corner_points = [
-            #     (0, 0), 
-            #     (reference_width, 0), 
-            #     (reference_width, reference_height), 
-            #     (0, reference_height)
-            # ]
-            # contour_array = np.array(corner_points, dtype=np.int32)
-            # print(contour_array)
-
-
-
-
-
-
-            # # 마스크 영역에서 이상 여부 판단하기
-            # image_path = "./data/beat_mask/mask.jpg"
-            # mask = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
-            # contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            # largest_contour = max(contours, key=cv2.contourArea)
-            # corner_points = largest_contour.reshape(-1, 2)
-            # contour_array = np.array(corner_points, dtype=np.int32)
-            # cv2.drawContours(reference_image, [largest_contour], -1, (255, 0, 0), thickness=3)
-
-
-
-
             # Load the mask image (binary: 0 or 255)
             # mask = cv2.imread("/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat_mask/mask.jpg", cv2.IMREAD_GRAYSCALE)
             mask = cv2.imread("./data/beat_mask/mask_left.jpg", cv2.IMREAD_GRAYSCALE)
@@ -294,25 +290,12 @@ class ViTADTrainer(BaseTrainer):
             inner_contour = contours[inner_index]
             # print(f"inner_contour: {inner_contour}")
 
-            # 결과 이미지 준비
-            # ref_img_path = "/home/sdt/workspace/mlmv/anomaly/cenan_left/data/beat/anomaly_20250716-16:04:31-487_cam1-300-665-10.jpg"
-            # reference_image = cv2.imread(ref_img_path, cv2.IMREAD_COLOR)
-
 
             # 그리기 (외곽은 파랑, 구멍은 빨강)
             cv2.drawContours(reference_image, contours, outer_index, (255, 0, 0), thickness=3)
             cv2.drawContours(reference_image, contours, inner_index, (255, 0, 0), thickness=3) 
             # plt.imshow(cv2.cvtColor(reference_image, cv2.COLOR_BGR2RGB))
             corner_points = [outer_contour, inner_contour]
-
-            # corner_points = contours.reshape(-1, 2)
-            # contour_array = np.array(corner_points, dtype=np.int32)
-            # cv2.pointPolygonTest(outer_contour, point_int, False) >= 0
-            # cv2.pointPolygonTest(inner_contour, point_int, False) < 0
-
-        
-            # 이상 영역 탐지 마스킹 영역을 다각형으로 그리기
-            # cv2.drawContours(reference_image, [largest_contour], -1, (255, 0, 0), thickness=3)
 
             is_any_point_inside = False
             for point in test_points:
@@ -330,18 +313,6 @@ class ViTADTrainer(BaseTrainer):
                         is_any_point_inside = True
 
             visualize_and_save(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-
-            # # 모든 이상 영역 중심 좌표를 그리기
-            # if self.cfg.cfg_path_left is not None:
-            #     visualize_and_save_left(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-            #     # self.visualize_and_save_left(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-            # elif self.cfg.cfg_path_right is not None:
-            #     visualize_and_save_right(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-            #     # self.visualize_and_save_right(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-            # elif self.cfg.cfg_path_center is not None:
-            #     visualize_and_save_center(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-            #     # self.visualize_and_save_center(reference_image, corner_points, test_points, is_any_point_inside, output_dir, output_filename)
-
             return is_any_point_inside
 
 
@@ -356,32 +327,10 @@ class ViTADTrainer(BaseTrainer):
             if reference_image is None:
                 raise ValueError("참조 이미지를 로드할 수 없습니다. 경로를 확인하세요.")
             
-            # # 전체 영역에서 이상 여부 판단하기
-            # reference_height, reference_width = reference_image.shape[:2]
-            # corner_points = [
-            #     (0, 0), 
-            #     (reference_width, 0), 
-            #     (reference_width, reference_height), 
-            #     (0, reference_height)
-            # ]
-            # contour_array = np.array(corner_points, dtype=np.int32)
-            # print(contour_array)
-
-            # # 마스크 영역에서 이상 여부 판단하기
-            # image_path = "./data/beat_mask/mask.jpg"
-            # mask = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
-            # contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            # largest_contour = max(contours, key=cv2.contourArea)
-            # corner_points = largest_contour.reshape(-1, 2)
-            # contour_array = np.array(corner_points, dtype=np.int32)
-
-            # # 이상 영역 탐지 마스킹 영역을 다각형으로 그리기
-            # cv2.drawContours(reference_image, [largest_contour], -1, (255, 0, 0), thickness=3)
 
             # Load the mask image (binary: 0 or 255)
             mask = cv2.imread("./data/beat_mask/mask_right.jpg", cv2.IMREAD_GRAYSCALE)
             # plt.imshow(mask)
-            # mask = cv2.imread("./data/beat_mask/mask.jpg", cv2.IMREAD_GRAYSCALE)
 
             # Threshold to ensure binary image
             _, thresh = cv2.threshold(mask, 127, 255, cv2.THRESH_BINARY)
@@ -418,16 +367,6 @@ class ViTADTrainer(BaseTrainer):
             inner_contour_0 = contours[1]
             inner_contour_1 = contours[2]
             inner_contour_2 = contours[3]
-            # outer_contour.shape
-            # inner_contour_0.shape
-            # inner_contour_1.shape
-            # inner_contour_2.shape
-            # print(f"inner_contour: {inner_contour}")
-
-            # # 결과 이미지 준비
-            # ref_img_path = "/home/sdt/workspace/mlmv/anomaly/cenan_right/data/beat/Right_PTZcam_image.jpg"
-            # reference_image = cv2.imread(ref_img_path, cv2.IMREAD_COLOR)
-
 
             # 그리기 (외곽은 파랑, 구멍은 빨강)
             cv2.drawContours(reference_image, contours, outer_index, (255, 0, 0), thickness=3)
@@ -436,25 +375,6 @@ class ViTADTrainer(BaseTrainer):
             cv2.drawContours(reference_image, contours, 3, (255, 0, 0), thickness=3)
             # plt.imshow(cv2.cvtColor(reference_image, cv2.COLOR_BGR2RGB))
             corner_points = [outer_contour, inner_contour_0, inner_contour_1, inner_contour_2]
-
-
-            # is_any_point_inside = False
-            # for point in test_points:
-            #     point_int = (int(point["coord"][0]), int(point["coord"][1]))
-            #     confidence = point["confidence"]
-
-            #     result = cv2.pointPolygonTest(contour_array, point_int, False)
-            #     if result >= 0:
-            #         if confidence > threshold: #확실한 이상일 때에만 실행
-            #             print(f'이상 영역 중심 좌표: {point_int} | 평균 confidence: {confidence:.4f}')
-            #             logger.info(f"[Detect] Point: {point_int} | Confidence: {confidence:.4f}")
-            #             is_any_point_inside = True
-            # import pickle
-            # # 파일을 'rb' (read binary) 모드로 엽니다.
-            # with open('/home/sdt/workspace/mlmv/anomaly/point_inf.pkl', 'rb') as file:
-            #     # pickle.load(파일 객체)
-            #     loaded_data = pickle.load(file)
-
 
             is_any_point_inside = False
             for point in test_points:
@@ -661,7 +581,6 @@ class ViTADTrainer(BaseTrainer):
                 # output_filename = f"{os.path.splitext(os.path.basename(latest_images[0]))[0]}_boxed_points.png"
 
 
-
                 # 모든 이상 영역 중심 좌표를 그리기
                 if self.cfg.cfg_path_left is not None:
                     is_any_point_inside = check_points_in_polygon_left(box_centers, latest_images[0], output_dir, output_filename)
@@ -738,15 +657,15 @@ class ViTADTrainer(BaseTrainer):
         folder_path = 'data'
         # threshold = 0.092 #천안 버전:0.059
         # threshold = 0.075 #천안 버전:0.059
-        threshold = 0.08 #천안 버전:0.059
+        threshold = 0.07 #천안 버전:0.059
         # from glob import glob
         # len(glob(f"{folder_path}/*"))
 
         if self.cfg.cfg_path_left is not None:
-            run_ptz_capture(cam_num='1') #왼쪽 실제 사진 캡쳐
+            # run_ptz_capture(cam_num='1') #왼쪽 실제 사진 캡쳐
             latest_images = get_latest_images(f"{folder_path}/beat_left", num_files=1)
         elif self.cfg.cfg_path_right is not None:
-            run_ptz_capture(cam_num='2') #오른쪽 실제 사진 캡쳐
+            # run_ptz_capture(cam_num='2') #오른쪽 실제 사진 캡쳐
             latest_images = get_latest_images(f"{folder_path}/beat_right", num_files=1)
         elif self.cfg.cfg_path_center is not None:
             run_ptz_capture(cam_num='3') #센터 실제 사진 캡쳐
