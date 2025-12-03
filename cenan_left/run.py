@@ -96,6 +96,7 @@ def main():
     init_training(cfg)
     init_checkpoint(cfg)
 
+
     trainer = get_trainer(cfg)
 
     # if not hasattr(trainer, "infer"):

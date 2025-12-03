@@ -5,7 +5,7 @@ from util.net import get_timepc
 
 
 def get_cfg_left(opt_terminal):
-	opt_terminal.cfg_path_left = "configs/vitad/vitad_visa_left.py"
+	opt_terminal.cfg_path_left = "configs/vitad/vitad_mvtec_left.py"
 	opt_terminal.cfg_path_left = opt_terminal.cfg_path_left.split('.')[0].replace('/', '.')
 	opt_terminal.cfg_path_right = None
 	opt_terminal.cfg_path_center = None
@@ -48,7 +48,7 @@ def get_cfg_left(opt_terminal):
 
 
 def get_cfg_right(opt_terminal):
-	opt_terminal.cfg_path_right = "configs/vitad/vitad_visa_right.py"
+	opt_terminal.cfg_path_right = "configs/vitad/vitad_mvtec_right.py"
 	opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
 	opt_terminal.cfg_path_left = None
 	opt_terminal.cfg_path_center = None
@@ -90,8 +90,7 @@ def get_cfg_right(opt_terminal):
 
 
 def get_cfg_center(opt_terminal):
-	opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_center.py"
-	# opt_terminal.cfg_path_center = "configs/vitad/vitad_visa_center.py"
+	opt_terminal.cfg_path_center = "configs/vitad/vitad_mvtec_center.py"
 	opt_terminal.cfg_path_center = opt_terminal.cfg_path_center.split('.')[0].replace('/', '.')
 	opt_terminal.cfg_path_right = None
 	opt_terminal.cfg_path_left = None

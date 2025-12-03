@@ -1,0 +1,16 @@
+[Unit]
+Description=Pushing inference signal every 5 minutes
+## anomaly_systemd_main.service가 활성화된 후에 이 서비스를 시작
+Requires=anomaly_systemd_main.service
+After=anomaly_systemd_main.service
+
+[Service]
+Type=oneshot
+# 실행할 파이썬 스크립트의 절대 경로
+WorkingDirectory=/home/sdt/worksapce/mlmv/anomaly
+ExecStart=/home/sdt/workspace/mlmv/anomaly/hojun_venv/bin/python3 /home/sdt/workspace/mlmv/anomaly/delete_inference_imgs.py
+Restart=no
+ExecStop=/bin/kill $MAINPID
+
+[Install]
+WantedBy=multi-user.target

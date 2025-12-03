@@ -49,15 +49,18 @@ class DefaultAD(data.Dataset):
 		self.train = train
 		self.transform = transform
 		self.target_transform = target_transform
-
+		
 		self.loader = get_img_loader(cfg.data.loader_type)
 		self.loader_target = get_img_loader(cfg.data.loader_type_target)
 
 		self.data_all = []
 		name = self.root.split('/')[-1]
-		if name in ['mvtec', 'coco', 'visa', 'medical', 'btad', 'mpdd', 'mad_sim', 'mad_real']:
+		if name in ['mvtec', 'coco', 'visa', 'medical', 'btad', 'mpdd', 'mad_sim', 'mad_real','booth']:
 			meta_info = json.load(open(f'{self.root}/{cfg.data.meta}', 'r'))
 			meta_info = meta_info['train' if self.train else 'test']
+			#print(f"++++++ mera info keys: {meta_info.keys()}")
+			#print(f"++++++++++++++++ cfg.data.root: {cfg.data.root}, name: {name}")
+			#print(f"++++++++++++++++ cfg.data.cls_names: {cfg.data.cls_names}")
 			self.cls_names = cfg.data.cls_names
 			if not isinstance(self.cls_names, list):
 				self.cls_names = [self.cls_names]
@@ -122,7 +125,7 @@ class DefaultAD(data.Dataset):
 	def __getitem__(self, index):
 		data = self.data_all[index]
 		img_path, mask_path, cls_name, specie_name, anomaly = data['img_path'], data['mask_path'], data['cls_name'], data['specie_name'], data['anomaly']
-		img_path = f'{self.root}/{img_path}'
+		img_path = f"{self.root.split('/')[0]}/{img_path}"
 		img = self.loader(img_path)
 		if anomaly == 0:
 			img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1])), mode='L')

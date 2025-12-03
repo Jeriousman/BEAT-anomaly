@@ -6,7 +6,7 @@ __pycache__
 _collect_dataset/
 1/
 2/
-
+.vscode/
 anomaly/
 ader/
 dataset_1300/
@@ -51,6 +51,9 @@ cenan_right/runs/
 
 left_mask.jpg
 right_mask.jpg
+25_11_21_data.zip
+25_11_28_train_data
+25_12_02_train_data
 
 !coffee_booth_anomaly/
 coffee_booth_anomaly/300e_abnormal/

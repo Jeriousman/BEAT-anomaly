@@ -15,12 +15,12 @@ args = parser.parse_args()
 # 카메라 설정
 if args.cam_num == 1: ## Left PTZ
     cam_ip = '192.168.254.4'
-    pan, tilt, zoom = 300, 665, 10  # 기본값 설정
+    pan, tilt, zoom = 300, 400, 10  # 기본값 설정
     dir_path = '/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_left'
     # dir_path = '/home/sdt/workspace/mlmv/anomaly/_collect_dataset/1'
 elif args.cam_num == 2: ## Right PTZ
     cam_ip = '192.168.254.7'
-    pan, tilt, zoom = 3020, 655, 10  # 기본값 설정
+    pan, tilt, zoom = 2950, 365, 10  # 기본값 설정
     dir_path = '/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_right'
     # dir_path = '/home/sdt/workspace/mlmv/anomaly/_collect_dataset/2'
 
@@ -99,7 +99,7 @@ def download_image(pan, tilt, zoom):
         # print(f"디렉토리를 생성했습니다: {dir_path}")
 
     # 이미지 저장
-    os.system(f'wget --user={username} --password={password} {cap_url} -O {dir_path}/{filename}')
+    #os.system(f'wget --user={username} --password={password} {cap_url} -O {dir_path}/{filename}')
 
 # PTZ 변경될 우려를 대비
 def set_and_verify_ptz(pan, tilt, zoom, wait_time=5):

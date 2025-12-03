@@ -1,0 +1,178 @@
+2025-12-01 16:43:20,817 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 82, in search_ptz_ip
+    root = ET.fromstring(response.text)
+NameError: name 'ET' is not defined
+
+2025-12-01 16:45:05,192 - util.ptz_capture - ERROR - 1는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:45:05,192 - util.ptz_capture - ERROR - 2는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:45:05,192 - util.ptz_capture - ERROR - 3는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:45:05,192 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:45:37,290 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 96, in search_ptz_ip
+    camera_ip["left"] =  camera_ip
+TypeError: 'str' object does not support item assignment
+
+2025-12-01 16:46:32,566 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 16:46:32,566 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 16:46:32,566 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 16:46:32,566 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:47:30,118 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 16:47:30,118 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 16:47:30,118 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 16:47:30,118 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:47:35,406 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 160, in target_set_ptz
+    auth=self.auth,
+AttributeError: 'PTZ_cam' object has no attribute 'auth'
+
+2025-12-01 16:47:35,406 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:47:35,407 - util.ptz_capture - INFO - PTZ 상태를 가져오는 데 실패했습니다.
+2025-12-01 16:47:35,407 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 125, in get_ptz_status
+    response = requests.get(status_url, auth=self.auth)
+AttributeError: 'PTZ_cam' object has no attribute 'auth'
+
+2025-12-01 16:47:35,407 - util.ptz_capture - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 244, in capture
+    self.set_and_verify_ptz(cam)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 219, in set_and_verify_ptz
+    self.target_set_ptz(cam)
+NameError: name 'cam' is not defined
+
+2025-12-01 16:47:35,834 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 160, in target_set_ptz
+    auth=self.auth,
+AttributeError: 'PTZ_cam' object has no attribute 'auth'
+
+2025-12-01 16:47:35,834 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:47:35,834 - util.ptz_capture - INFO - PTZ 상태를 가져오는 데 실패했습니다.
+2025-12-01 16:47:35,834 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 125, in get_ptz_status
+    response = requests.get(status_url, auth=self.auth)
+AttributeError: 'PTZ_cam' object has no attribute 'auth'
+
+2025-12-01 16:47:35,834 - util.ptz_capture - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 244, in capture
+    self.set_and_verify_ptz(cam)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 219, in set_and_verify_ptz
+    self.target_set_ptz(cam)
+NameError: name 'cam' is not defined
+
+2025-12-01 16:47:36,209 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 160, in target_set_ptz
+    auth=self.auth,
+AttributeError: 'PTZ_cam' object has no attribute 'auth'
+
+2025-12-01 16:47:36,209 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:47:36,209 - util.ptz_capture - INFO - PTZ 상태를 가져오는 데 실패했습니다.
+2025-12-01 16:47:36,209 - util.ptz_capture - INFO - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 125, in get_ptz_status
+    response = requests.get(status_url, auth=self.auth)
+AttributeError: 'PTZ_cam' object has no attribute 'auth'
+
+2025-12-01 16:47:36,209 - util.ptz_capture - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 244, in capture
+    self.set_and_verify_ptz(cam)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 219, in set_and_verify_ptz
+    self.target_set_ptz(cam)
+NameError: name 'cam' is not defined
+
+2025-12-01 16:49:13,430 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 16:49:13,431 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 16:49:13,431 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 16:49:13,431 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:49:29,065 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:49:29,066 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:49:29,123 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:49:29,124 - util.ptz_capture - INFO - 설정 후 5초 대기.
+2025-12-01 16:49:34,150 - util.ptz_capture - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 238, in capture
+    if current_pan == self.target_pan[cam] and self.target_tilt[cam] == tilt and self.target_zoom[cam] == zoom:
+NameError: name 'tilt' is not defined
+
+2025-12-01 16:49:34,566 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:49:34,566 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:49:34,598 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:49:34,598 - util.ptz_capture - INFO - 설정 후 5초 대기.
+2025-12-01 16:49:39,625 - util.ptz_capture - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 238, in capture
+    if current_pan == self.target_pan[cam] and self.target_tilt[cam] == tilt and self.target_zoom[cam] == zoom:
+NameError: name 'tilt' is not defined
+
+2025-12-01 16:49:40,032 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:49:40,033 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:49:40,050 - util.ptz_capture - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/ptz_capture.py", line 238, in capture
+    if current_pan == self.target_pan[cam] and self.target_tilt[cam] == tilt and self.target_zoom[cam] == zoom:
+NameError: name 'tilt' is not defined
+
+2025-12-01 16:53:44,185 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 16:53:44,185 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 16:53:44,185 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 16:53:44,185 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 16:53:50,039 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:53:50,039 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:53:50,719 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:53:50,720 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 16:53:51,423 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 16:53:51,423 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:03:42,367 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:03:42,367 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:03:42,367 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:03:42,367 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:03:52,369 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:03:52,369 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:03:52,369 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:03:52,369 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:05:48,912 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:05:48,912 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:05:48,913 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:05:48,913 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:06:21,983 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:06:21,983 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:06:21,983 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:06:21,983 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:06:52,990 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:06:52,990 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:06:52,990 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:06:52,990 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:07:55,369 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:07:55,369 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:07:55,369 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:07:55,369 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:09:29,064 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:09:29,064 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:09:29,064 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:09:29,064 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:11:08,022 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:11:08,022 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:11:08,022 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:11:08,022 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:11:23,074 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:11:23,075 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:11:23,758 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:11:23,758 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:11:24,446 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:11:24,447 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:11:31,806 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:11:31,807 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:11:32,518 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:11:32,518 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:11:33,213 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:11:33,214 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:17:15,039 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-01 17:17:15,040 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-01 17:17:15,040 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-01 17:17:15,040 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-01 17:17:34,442 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:17:34,442 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:17:34,473 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:17:34,473 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:17:36,661 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:17:36,662 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:17:36,743 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:17:36,744 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:17:39,244 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:17:39,245 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-01 17:17:39,289 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-01 17:17:39,289 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.

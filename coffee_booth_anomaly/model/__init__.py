@@ -85,7 +85,7 @@ def get_model(cfg_model):
 					sub_model.load_state_dict(sub_state_dict, strict=strict) if sub_model else None
 	return model
 
-files = glob.glob('model/[!_]*.py')
+files = glob.glob('model/vitad.py')
 for file in files:
 
 	#(수정)

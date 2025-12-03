@@ -1,0 +1,663 @@
+2025-12-01 14:54:11,514 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 14:54:11,520 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 27, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 14:55:59,062 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 14:55:59,069 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 27, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 14:57:08,744 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 14:57:08,866 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 204, in main
+    init_checkpoint(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/util.py", line 92, in init_checkpoint
+    cfg.logger = get_logger(cfg) if cfg.master else None
+AttributeError: 'cfg' object has no attribute 'master'
+
+2025-12-01 15:03:52,732 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:03:52,739 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 28, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 15:06:22,671 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:06:22,683 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 31, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 15:06:30,852 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:06:30,859 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 31, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 15:06:48,398 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:06:48,405 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 32, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 15:07:39,919 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:07:39,942 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 29, in init_training
+    print(torch.cuda.get_device_name(0))
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 493, in get_device_name
+    return get_device_properties(device).name
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 523, in get_device_properties
+    _lazy_init()  # will define _get_device_properties
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available
+
+2025-12-01 15:08:45,843 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:08:45,850 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 29, in init_training
+    print("get_device_name(0): ",torch.cuda.get_device_name(0))
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 493, in get_device_name
+    return get_device_properties(device).name
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 523, in get_device_properties
+    _lazy_init()  # will define _get_device_properties
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available
+
+2025-12-01 15:09:23,034 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:09:23,041 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 31, in init_training
+    print("get_device_name(0): ",torch.cuda.get_device_name(0))
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 493, in get_device_name
+    return get_device_properties(device).name
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 523, in get_device_properties
+    _lazy_init()  # will define _get_device_properties
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available
+
+2025-12-01 15:14:38,179 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:14:38,186 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 205, in main
+    trainer_left = get_trainer(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/__init__.py", line 13, in get_trainer
+    return TRAINER.get_module(cfg.trainer.name)(cfg)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/vitad_trainer.py", line 104, in __init__
+    super(ViTADTrainer, self).__init__(cfg)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/_base_trainer.py", line 34, in __init__
+    self.master, self.logger, self.writer = cfg.master, cfg.logger, cfg.writer
+AttributeError: 'cfg' object has no attribute 'master'
+
+2025-12-01 15:21:24,273 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:21:24,280 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 251, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 203, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 27, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 15:23:06,303 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:23:06,310 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 249, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 201, in main
+    init_training(cfg_left)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/util/net.py", line 27, in init_training
+    exit(0)
+  File "/home/sdt/miniconda3/lib/python3.9/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 0
+
+2025-12-01 15:27:48,149 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:27:49,024 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 15:27:49,801 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 15:27:50,580 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 15:27:50,591 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 15:27:50,598 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 15:28:01,086 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 15:28:06,303 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 15:28:06,303 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/ptz_image.jpg
+2025-12-01 15:28:06,778 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 15:28:06,778 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 15:28:06.337098 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 15:28:06,778 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 15:28:11,995 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 15:28:11,996 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/ptz_image.jpg
+2025-12-01 15:28:12,416 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 15:28:12,416 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 15:28:12.024095 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 15:28:12,416 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 15:28:17,610 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 15:28:17,611 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/ptz_image.jpg
+2025-12-01 15:28:18,039 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 15:28:18,039 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 15:28:17.640439 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 15:28:18,039 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 15:28:18,048 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 15:28:18", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 15:29:08,250 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 15:29:08,386 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 15:29:08,387 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/ptz_image.jpg
+2025-12-01 15:29:08,814 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 15:29:08,814 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 15:29:08.399874 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 15:29:08,814 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 15:29:08,958 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 15:29:08,958 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/ptz_image.jpg
+2025-12-01 15:29:09,333 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 15:29:09,333 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 15:29:08.968820 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 15:29:09,333 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 15:29:09,483 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 15:29:09,483 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/ptz_image.jpg
+2025-12-01 15:29:09,868 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 15:29:09,868 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 15:29:09.493805 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 15:29:09,869 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 15:29:09,880 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 15:29:09", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 15:29:52,629 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 249, in <module>
+    logger.error(traceback.format_exc())
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 242, in main
+    print("❌ Unknown mode:", cfg_right.mode)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 15:30:06,625 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 15:30:07,606 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 15:30:08,404 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 15:30:09,188 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 15:30:09,196 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 15:30:09,203 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 15:30:33,183 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 15:30:33,230 - __main__ - ERROR - Error during inference
+2025-12-01 15:30:33,232 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 100, in on_message
+    anomaly_flag_left = trainer_left.run()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/_base_trainer.py", line 247, in run
+    result = self.test()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/vitad_trainer.py", line 480, in test
+    run_ptz_capture(cam_num='1') #왼쪽 실제 사진 캡쳐
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/vitad_trainer.py", line 173, in run_ptz_capture
+    subprocess.run(
+  File "/home/sdt/miniconda3/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/home/sdt/miniconda3/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/sdt/miniconda3/lib/python3.9/subprocess.py", line 1837, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'python'
+
+2025-12-01 16:43:20,818 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:43:21,726 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:43:22,502 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:43:23,280 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:43:23,356 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:43:23,362 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:45:01,358 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 16:45:05,192 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:45:06,082 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:45:06,859 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:45:07,609 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:45:07,619 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:45:07,625 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:45:33,400 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 16:45:37,291 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:45:38,152 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:45:38,929 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:45:39,707 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:45:39,718 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:45:39,724 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:46:28,914 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 16:46:32,567 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:46:33,421 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:46:34,168 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:46:34,942 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:46:34,952 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:46:34,961 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:46:58,859 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 16:46:58,860 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 16:46:58,860 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:46:58,861 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:46:58,867 - __main__ - ERROR - Error during inference
+2025-12-01 16:46:58,868 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 100, in on_message
+    anomaly_flag_left = trainer_left.run()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/_base_trainer.py", line 247, in run
+    result = self.test()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/trainer/vitad_trainer.py", line 486, in test
+    run_ptz_capture(cam_num='left') #왼쪽 실제 사진 캡쳐
+TypeError: run_ptz_capture() got an unexpected keyword argument 'cam_num'
+
+2025-12-01 16:47:26,417 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 16:47:30,118 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:47:31,070 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:47:31,889 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:47:32,718 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:47:32,727 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:47:32,733 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:47:35,399 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 16:47:35,400 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 16:47:35,400 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:47:35,401 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:47:35,408 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:47:35,408 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/ptz_image.jpg
+2025-12-01 16:47:35,832 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:47:35,832 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:47:35.430293 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 16:47:35,832 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:47:35,832 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 16:47:35,832 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 16:47:35,832 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:47:35,834 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:47:35,834 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/ptz_image.jpg
+2025-12-01 16:47:36,207 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:47:36,207 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:47:35.844651 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 16:47:36,207 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:47:36,207 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 16:47:36,207 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:47:36,207 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 16:47:36,209 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:47:36,209 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/ptz_image.jpg
+2025-12-01 16:47:36,597 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:47:36,597 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:47:36.218919 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 16:47:36,597 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:47:36,607 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 16:47:36", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 16:49:09,764 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 16:49:13,431 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:49:14,303 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:49:15,102 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:49:15,878 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:49:15,888 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:49:15,894 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:49:29,033 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 16:49:29,035 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 16:49:29,035 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:49:29,035 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:49:34,151 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:49:34,151 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/ptz_image.jpg
+2025-12-01 16:49:34,553 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:49:34,553 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:49:34.166847 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 16:49:34,553 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:49:34,553 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 16:49:34,553 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 16:49:34,554 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:49:39,626 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:49:39,626 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/ptz_image.jpg
+2025-12-01 16:49:40,009 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:49:40,009 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:49:39.643358 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 16:49:40,009 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:49:40,009 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 16:49:40,009 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:49:40,010 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 16:49:40,050 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:49:40,050 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/ptz_image.jpg
+2025-12-01 16:49:40,443 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:49:40,443 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:49:40.062876 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 16:49:40,443 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:49:40,452 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 16:49:40", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 16:53:40,559 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 16:53:44,186 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 16:53:45,082 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 16:53:45,877 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 16:53:46,661 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 16:53:46,669 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 16:53:46,675 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 16:53:50,021 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 16:53:50,022 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 16:53:50,022 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:53:50,022 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:53:50,241 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:53:50,241 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/img_251201-165350053.jpg
+2025-12-01 16:53:50,685 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:53:50,685 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:53:50.252332 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 16:53:50,685 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:53:50,685 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 16:53:50,686 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 16:53:50,686 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 16:53:50,978 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:53:50,979 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/img_251201-165350789.jpg
+2025-12-01 16:53:51,407 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:53:51,407 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:53:50.997479 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 16:53:51,407 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:53:51,407 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 16:53:51,407 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 16:53:51,407 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 16:53:51,662 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 16:53:51,663 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/img_251201-165351438.jpg
+2025-12-01 16:53:52,086 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 16:53:52,086 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 16:53:51.683540 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 16:53:52,087 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 16:53:52,095 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 16:53:52", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 16:55:17,783 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+
+2025-12-01 17:03:42,368 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:03:43,262 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:03:43,262 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 204, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 52, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:03:52,370 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:03:53,292 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:03:53,293 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 204, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 52, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:05:48,913 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:05:49,817 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:05:49,817 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 248, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 205, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 52, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:06:21,984 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:06:22,891 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:06:22,892 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 248, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 205, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 52, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:06:52,990 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:06:53,914 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:06:53,914 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 248, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 205, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 53, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:07:55,369 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:07:56,309 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:07:56,309 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 248, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 205, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 53, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:09:29,064 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:09:29,988 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:09:29,988 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 248, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 205, in main
+    cfg_right = get_cfg_right(cfg_terminal)
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/configs/__init__.py", line 53, in get_cfg_right
+    opt_terminal.cfg_path_right = opt_terminal.cfg_path_right.split('.')[0].replace('/', '.')
+AttributeError: 'NoneType' object has no attribute 'split'
+
+2025-12-01 17:11:08,022 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:11:08,889 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:11:09,709 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 17:11:10,631 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 17:11:10,643 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 17:11:10,648 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 17:11:23,044 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 17:11:23,045 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 17:11:23,046 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:11:23,046 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:11:23,277 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:11:23,278 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/img_251201-171123119.jpg
+2025-12-01 17:11:23,745 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:11:23,745 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:11:23.298879 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 17:11:23,745 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:11:23,745 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:11:23,745 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 17:11:23,745 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:11:23,971 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:11:23,972 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/img_251201-171123778.jpg
+2025-12-01 17:11:24,435 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:11:24,435 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:11:23.991301 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 17:11:24,435 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:11:24,436 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:11:24,436 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:11:24,436 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 17:11:24,684 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:11:24,684 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/img_251201-171124474.jpg
+2025-12-01 17:11:25,122 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:11:25,123 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:11:24.696740 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 17:11:25,123 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:11:25,131 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 17:11:25", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 17:11:31,784 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 17:11:31,786 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 17:11:31,786 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:11:31,786 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:11:32,015 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:11:32,016 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/img_251201-171131819.jpg
+2025-12-01 17:11:32,492 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:11:32,493 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:11:32.036939 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 17:11:32,493 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:11:32,493 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:11:32,493 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 17:11:32,493 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:11:32,745 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:11:32,746 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/img_251201-171132553.jpg
+2025-12-01 17:11:33,200 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:11:33,200 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:11:32.758454 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 17:11:33,201 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:11:33,201 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:11:33,201 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:11:33,201 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 17:11:33,415 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:11:33,415 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/img_251201-171133240.jpg
+2025-12-01 17:11:33,907 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:11:33,907 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:11:33.448102 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 17:11:33,907 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:11:33,920 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 17:11:33", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 17:17:15,040 - __main__ - INFO - BROKER: mqtt4.beatcorp.io, 1883, beat/booth/X6999/booth_to_ml
+2025-12-01 17:17:16,028 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224
+2025-12-01 17:17:16,934 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811
+2025-12-01 17:17:17,836 - trainer.vitad_trainer - INFO - [Model Load] Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038
+2025-12-01 17:17:17,920 - __main__ - INFO - 🚀 MQTT Listening started...
+2025-12-01 17:17:17,927 - __main__ - INFO - 연결 성공! 토픽 구독 중...
+2025-12-01 17:17:34,400 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 17:17:34,401 - __main__ - INFO - Received message: {"uuid":"ae8d93d5-4116-414f-89bc-6d5e25112621","booth_id":"X6999","type":"booth_check","datetime":"2025-04-02"}
+2025-12-01 17:17:34,402 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 17:17:34,402 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:17:34,402 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:17:34,410 - trainer.vitad_trainer - INFO - cfg_path_left: configs.vitad.vitad_mvtec_left
+2025-12-01 17:17:34,410 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:17:34,411 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:17:34,693 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:17:34,694 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/img_251201-171734482.jpg
+2025-12-01 17:17:34,726 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:17:34,727 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_left/img_251201-171734524.jpg
+2025-12-01 17:17:36,643 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:17:36,643 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:17:34.716644 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 17:17:36,643 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:17:36,643 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:17:36,643 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 17:17:36,643 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:17:36,711 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:17:36,711 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:17:34.812228 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_left_20251125-141224 | Inference result: 1
+2025-12-01 17:17:36,711 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:17:36,711 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:17:36,711 - trainer.vitad_trainer - INFO - cfg_path_right: configs.vitad.vitad_mvtec_right
+2025-12-01 17:17:36,711 - trainer.vitad_trainer - INFO - cfg_path_center: None
+2025-12-01 17:17:37,284 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:17:37,285 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/img_251201-171736677.jpg
+2025-12-01 17:17:37,411 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:17:37,411 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_right/img_251201-171736812.jpg
+2025-12-01 17:17:39,232 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:17:39,232 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:17:37.309751 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 17:17:39,232 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:17:39,232 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:17:39,232 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:17:39,232 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 17:17:39,258 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:17:39,259 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:17:37.463264 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_right_20251125-152811 | Inference result: 1
+2025-12-01 17:17:39,259 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:17:39,259 - trainer.vitad_trainer - INFO - cfg_path_left: None
+2025-12-01 17:17:39,259 - trainer.vitad_trainer - INFO - cfg_path_right: None
+2025-12-01 17:17:39,259 - trainer.vitad_trainer - INFO - cfg_path_center: configs.vitad.vitad_mvtec_center
+2025-12-01 17:17:39,790 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:17:39,790 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/img_251201-171739261.jpg
+2025-12-01 17:17:39,855 - trainer.vitad_trainer - INFO - ################################################################################
+2025-12-01 17:17:39,855 - trainer.vitad_trainer - INFO - [Target] Image_path: data/beat_center/img_251201-171739328.jpg
+2025-12-01 17:17:41,405 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:17:41,406 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:17:39.869827 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 17:17:41,406 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:17:41,421 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 17:17:41", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 17:17:41,485 - trainer.vitad_trainer - INFO - => 1: 이물질이 감지되었습니다.
+2025-12-01 17:17:41,485 - trainer.vitad_trainer - INFO - [Inference Info] Booth: X6999 | Time: 2025-12-01 17:17:39.810643 | Model: vitad | Checkpoint: runs/ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038 | Inference result: 1
+2025-12-01 17:17:41,485 - trainer.vitad_trainer - INFO - RESULT: 1
+2025-12-01 17:17:41,495 - __main__ - INFO - [MQTT Publish] Booth: X6999 | Topic: beat/booth/X6999/ml_to_center | Message: {"uuid": "ae8d93d5-4116-414f-89bc-6d5e25112621", "booth_id": "X6999", "type": "booth_check", "value": "1", "datetime": "2025-12-01 17:17:41", "result_code": "2000", "description": "부스 이물감지 인퍼런스 실행에 성공하였습니다."} | Success: True
+2025-12-01 17:18:36,693 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 247, in <module>
+    main()
+  File "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/run.py", line 240, in main
+    client.loop_forever()
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/home/sdt/workspace/mlmv/anomaly/hojun_venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1663, in _loop
+    socklist = select.select(rlist, wlist, [], timeout)
+KeyboardInterrupt
+

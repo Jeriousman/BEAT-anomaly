@@ -1,0 +1,8 @@
+{
+    "username": "admin",
+    "password": "sdt_beat",
+    "nvr_ip": "192.168.190.85",
+    "target_pan": {"left":"319", "center": "1625", "right": "3038"},
+    "target_tilt": {"left":"360", "center": "631", "right": "345"},
+    "target_zoom": {"left":"10", "center": "10", "right": "10"}
+}

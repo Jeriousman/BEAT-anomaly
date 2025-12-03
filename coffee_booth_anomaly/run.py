@@ -19,11 +19,21 @@ import os
 import torch
 # ---------------------------------------------------------------------------------
 
-# 로깅 설정----------------------------------------------------------------------
-log_file = "inference.log"
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s', filename=log_file, filemode='a')
+###############################################
+#               Logger Setting                #
+###############################################
 logger = logging.getLogger(__name__)
-# ---------------------------------------------------------------------------------
+logger.setLevel(logging.INFO)
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+os.makedirs('logs',exist_ok=True)
+log_fileHandler = logging.handlers.RotatingFileHandler(
+    filename='logs/anomaly_detection.log',
+    maxBytes=1024000,
+    backupCount=3,
+    mode='a')
+
+log_fileHandler.setFormatter(formatter)
+logger.addHandler(log_fileHandler)
 
 
 trainer_left = None
@@ -43,6 +53,7 @@ BROKER = root.find('mqtt_url').text
 PORT = int(root.find('port').text)
 TOPIC_INPUT = root.find('topic_input').text
 print('BROKER',BROKER, PORT, TOPIC_INPUT)
+logger.info(f'BROKER: {BROKER}, {PORT}, {TOPIC_INPUT}')
 # TOPIC_OUTPUT = "/beat/booth/BOOTH_ID/ml_to_center"
 # trainer = None
 
@@ -70,6 +81,7 @@ def on_message(client, userdata, msg):
     global trainer_center
     payload = msg.payload.decode()
     print(f"Received message: {payload}")
+    logger.info(f"Received message: {payload}")
     try:
         payload = msg.payload.decode()
         print(f"Received message: {payload}")
@@ -103,8 +115,8 @@ def on_message(client, userdata, msg):
 
     except Exception as e:
         print("❌ Error during inference:", e)
-        traceback.print_exc()
-        logger.error("Error during inference", exc_info=True)
+        logger.error("Error during inference")
+        logger.error(traceback.format_exc())
 
 
 
@@ -157,25 +169,22 @@ def mqtt_publish(booth_id, topic, host, port, anomaly_flag):
 
 
 
-
 # ---------------------------------------------------------------------------------
 
 def main():
     global trainer_left, trainer_right, trainer_center
     # global trainer
-    # CUDA 사용 안 함 (CPU 전용 설정)
-    os.environ["CUDA_VISIBLE_DEVICES"] = ""
-    os.environ["TORCH_USE_CUDA"] = "0"
+    # CPU 전용 설정
     device = torch.device("cpu")
     print(f"🖥️ Using device: {device}")
 
     # Argument parser
     parser = argparse.ArgumentParser()
 	# parser.add_argument('-c', '--cfg_path', default='configs/rd_mvtec_debug.py')
-	# parser.add_argument('-c', '--cfg_path', default='configs/invad_mvtec_debug.py')
-    parser.add_argument('-cl', '--cfg_path_left', default='configs/vitad/vitad_visa_left.py')
-    parser.add_argument('-cr', '--cfg_path_right', default='configs/vitad/vitad_visa_right.py')
-    parser.add_argument('-cc', '--cfg_path_center', default='configs/vitad/vitad_visa_center.py')
+    #parser.add_argument('-c', '--cfg_path', default='configs/invad_mvtec_debug.py')
+    #parser.add_argument('-cl', '--cfg_path_left', default='configs/vitad/vitad_mvtec_left.py')
+    #parser.add_argument('-cr', '--cfg_path_right', default='configs/vitad/vitad_mvtec_right.py')
+    #parser.add_argument('-cc', '--cfg_path_center', default='configs/vitad/vitad_mvtec_center.py')
     parser.add_argument('-m', '--mode', default='train', choices=['train', 'test', 'infer'])
     parser.add_argument('--sleep', type=int, default=-1)
     parser.add_argument('--memory', type=int, default=-1)
@@ -183,8 +192,6 @@ def main():
     parser.add_argument('--logger_rank', default=0, type=int, help='GPU id to use.')
     parser.add_argument('opts', help='path.key=value', default=None, nargs=argparse.REMAINDER)
     cfg_terminal= parser.parse_args()
-
-
 
     # Config 및 초기화
     cfg_left = get_cfg_left(cfg_terminal)
@@ -229,17 +236,14 @@ def main():
         client.on_message = on_message
         client.connect(BROKER, PORT)
         print("🚀 MQTT Listening started...")
+        logger.info("🚀 MQTT Listening started...")
         client.loop_forever()
     else:
         print("❌ Unknown mode:", cfg_right.mode)
-	# ---------------------------------------------------------------------------------
-    
+        logger.error("[Error] Unknown mode: {cfg_right.mode}")
+
 if __name__ == '__main__':
-    main()
-
-
-
-
-    # import pickle
-    # with open("/home/sdt/workspace/mlmv/anomaly/zaz.pkl", "rb") as f:
-    #     loaded = pickle.load(f)
+    try:
+        main()
+    except:
+        logger.error(traceback.format_exc())
