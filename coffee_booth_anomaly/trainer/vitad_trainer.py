@@ -478,7 +478,7 @@ class ViTADTrainer(BaseTrainer):
         folder_path = 'data'
         # threshold = 0.092 #천안 버전:0.059
         # threshold = 0.075 #천안 버전:0.059
-        threshold = 0.045 #천안 버전:0.059
+        threshold = 0.03 #천안 버전:0.059
         # from glob import glob
         # len(glob(f"{folder_path}/*"))
 

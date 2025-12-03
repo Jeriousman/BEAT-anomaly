@@ -176,3 +176,33 @@ NameError: name 'tilt' is not defined
 2025-12-01 17:17:39,245 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
 2025-12-01 17:17:39,289 - util.ptz_capture - INFO - Response Status Code: 200
 2025-12-01 17:17:39,289 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-03 13:37:06,324 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-03 13:37:06,324 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-03 13:37:06,324 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-03 13:37:06,324 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-03 13:37:38,932 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-03 13:37:38,933 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-03 13:37:39,652 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-03 13:37:39,653 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-03 13:37:40,265 - util.ptz_capture - INFO - Response Status Code: 200
+2025-12-03 13:37:40,266 - util.ptz_capture - INFO - 이미지 캡처를 시작합니다.
+2025-12-03 13:43:26,219 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-03 13:43:26,219 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-03 13:43:26,219 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-03 13:43:26,219 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-03 13:44:30,401 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-03 13:44:30,401 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-03 13:44:30,401 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-03 13:44:30,401 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-03 13:47:43,520 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-03 13:47:43,520 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-03 13:47:43,520 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-03 13:47:43,520 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-03 13:49:05,920 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-03 13:49:05,920 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-03 13:49:05,920 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-03 13:49:05,920 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.
+2025-12-03 13:56:39,243 - util.ptz_capture - INFO - 채널 1: 카메라 IP - 192.168.254.4
+2025-12-03 13:56:39,244 - util.ptz_capture - INFO - 채널 2: 카메라 IP - 192.168.254.7
+2025-12-03 13:56:39,244 - util.ptz_capture - INFO - 채널 3: 카메라 IP - 192.168.254.8
+2025-12-03 13:56:39,244 - util.ptz_capture - ERROR - 4는 카메라 연결 용도로 사용하지 않는 포트.

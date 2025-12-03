@@ -76,7 +76,7 @@ class cfg(cfg_common, cfg_dataset_default, cfg_model_vitad):
 		# ==> trainer
 		self.trainer.name = 'ViTADTrainer'
 		self.trainer.logdir_sub = ''
-		self.trainer.resume_dir = 'ViTADTrainer_configs_vitad_vitad_mvtec_center_20251125-152038'
+		self.trainer.resume_dir = 'ViTADTrainer_configs_vitad_vitad_mvtec_center_20251202-221511'
 		self.trainer.epoch_full = self.epoch_full
 		self.trainer.scheduler_kwargs = dict(
 			name='step', lr_noise=None, noise_pct=0.67, noise_std=1.0, noise_seed=42, lr_min=self.lr / 1e2,
