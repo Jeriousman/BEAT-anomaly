@@ -3,6 +3,17 @@
 __pycache__
 *.pyc
 
+/runs
+/anomaly_venv
+/logs
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_center/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_left/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_right/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/visa/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result_old/*
+
+
 _collect_dataset/
 1/
 2/

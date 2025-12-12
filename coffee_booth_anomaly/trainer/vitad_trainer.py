@@ -50,55 +50,6 @@ mqtt_host = root.find('mqtt_url').text
 port = int(root.find('port').text)
 topic = root.find('topic_output').text
 
-# 메시지 파일 불러오기
-
-
-# # MQTT 전송 함수 publish = 데이터를 beat측으로 보내는 함수
-# def mqtt_publish(booth_id, topic, host, port, anomaly_flag):
-#     client = mqtt.Client()
-#     client.connect(host, port)
-#     client.loop_start()
-
-#     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    
-#     with open('/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/received_message.json', 'r') as f:
-#         received_message = json.load(f)
-        
-#     # 기본 응답 메시지
-#     message = {
-#         "uuid": received_message.get("uuid", ""),
-#         "booth_id": booth_id,
-#         "type": received_message.get("type", "booth_check"),
-#         "value": str(anomaly_flag),
-#         "datetime": now
-#     }
-
-#     try:
-#         # MQTT 메시지 전송 전에 성공 여부 설정
-#         message["result_code"] = "2000"
-#         message["description"] = "부스 이물감지를 성공하였습니다."
-#         messageJson = json.dumps(message, ensure_ascii=False)
-
-#         result = client.publish(topic, messageJson, 1)
-#         success = result.rc == mqtt.MQTT_ERR_SUCCESS
-
-#         if not success:
-#             message["result_code"] = "3000"
-#             message["description"] = "부스 이물감지를 실패하였습니다."
-#             messageJson = json.dumps(message, ensure_ascii=False)
-
-#         logger.info(f"[MQTT Publish] Booth: {booth_id} | Topic: {topic} | Message: {messageJson} | Success: {success}")
-
-#     except Exception as e:
-#         message["result_code"] = "3000"
-#         message["description"] = "부스 이물감지를 실패하였습니다."
-#         messageJson = json.dumps(message, ensure_ascii=False)
-#         logger.error(f"[MQTT Error] {str(e)}")
-
-#     finally:
-#         client.loop_stop()
-#         client.disconnect()
-
 
 @TRAINER.register_module
 class ViTADTrainer(BaseTrainer):
@@ -176,10 +127,6 @@ class ViTADTrainer(BaseTrainer):
         def run_ptz_capture(cam):
             try:
                 ptz_cam.capture(cam)
-                # subprocess.run(
-                #     ['python', '/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/ptz_capture_cam12.py', '--cam_num', cam_num],
-                #     check=True
-                # )
                 print("스크립트 실행 완료")
             except subprocess.CalledProcessError as e:
                 logger.error(f"스크립트 실행 중 오류 발생: {e}")
@@ -210,22 +157,13 @@ class ViTADTrainer(BaseTrainer):
             return transform(image)
 
 
-
         def check_points_in_polygon(box_centers, object_masks, cam_location, mask, img_bgr, output_dir, output_filename):
             """
             마스크 이미지를 참고하여 마스크 범위 안에 detect된 모든 object가 어느 비율로 겹치는지 확인
             object 픽셀 면적의 10% 이상이 마스크와 겹치는 객체가 하나라도 있다면 결과를 시각화합니다.
             """
-            ### test ###
-            #mask_path = "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_mask/mask_right.jpg"
-            #binary_mask_ori_size = cv2.imread("/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/temp/right_anom_map.jpg",cv2.IMREAD_GRAYSCALE)
-            #img_bgr = cv2.imread("/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_right/ptz_image.jpg", cv2.IMREAD_COLOR)
-            #cam_location = "beat_right"
-            ############   
-            threshold_ratio = 0.10
-            #latest_img = cv2.imread(latest_img_path, cv2.IMREAD_COLOR)
-            # if latest_img is None:
-            #     raise ValueError("참조 이미지를 로드할 수 없습니다. 경로를 확인하세요.")
+            threshold_ratio = 0.30
+
             results = []
             for obj_mask, bbox in zip(object_masks, box_centers):
                 obj_mask_origin_size = cv2.resize(obj_mask.astype(np.uint8), (img_bgr.shape[1], img_bgr.shape[0]))
@@ -243,9 +181,13 @@ class ViTADTrainer(BaseTrainer):
                 else:
                     ratio = intersect_area / anomaly_bool_cnt
                 #print(f"교집합 비율: {ratio:.4f}")
-                # 임계값 비교 (10% 이상이면 이물 있음)
-                has_anomaly = ratio >= threshold_ratio 
+                # 임계값 비교 (임계값 이상이면 이물로 간주)
+                if ratio >= threshold_ratio and intersect_area > 250:
+                    has_anomaly = True
+                else:
+                    has_anomaly = False
                 results.append(has_anomaly)
+
                 # 오버레이 색상: 이물 있음 → 빨강, 없음 → 초록
                 if has_anomaly:
                     overlay_color = (0, 0, 255)  # BGR 빨강
@@ -265,7 +207,7 @@ class ViTADTrainer(BaseTrainer):
                
 
             # 저장 (원하면 경로 바꿔서 사용)
-            result_root_path = "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/inf_result"
+            result_root_path = "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result"
             today_date = datetime.now().strftime("%Y-%m-%d")
             os.makedirs(f"{result_root_path}/{cam_location}/{output_dir[0]}/{today_date}", exist_ok=True)
             if True in results:
@@ -276,20 +218,12 @@ class ViTADTrainer(BaseTrainer):
                 out_path = f"{result_root_path}/{cam_location}/{output_dir[1]}/{today_date}/{output_filename}.jpg"
                 cv2.imwrite(out_path, img_bgr)
                 return False
-            ### test ###
-            #cv2.imwrite("/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/temp/mask_test.jpg", img_bgr)
-
 
         def process_anomaly(self, anomaly_map, latest_images):
             """
             anomaly_map을 기반으로 이상 영역 탐지 및 연결 영역(Connected Components) 분석 후
             원본 이미지에 박스와 중심점을 표시하고 부스 내부에 이상이 있는지 판단합니다.
             """
-            ### test ###
-            # 예: 상위 0.5% 이상만 이상으로 간주
-            #anom2d = np.mean(anomaly_map, axis=0)
-            #t = np.quantile(anom2d, 0.99)
-            #binary_mask = (anom2d > t).astype(np.uint8)
             binary_mask = (np.mean(anomaly_map, axis=0) > threshold).astype(np.float32)
             print("anomaly_map stats:", np.min(anomaly_map), np.max(anomaly_map), np.mean(anomaly_map))
             
@@ -317,28 +251,12 @@ class ViTADTrainer(BaseTrainer):
                 original_width, original_height = original_image.size
                 draw = ImageDraw.Draw(original_image)
 
-                # 256x256 기준 anomaly_map을 원본 좌표계로 변환
+                # 512x512 기준 anomaly_map을 원본 좌표계로 변환
                 scale_x = original_width / 512 # 256
                 scale_y = original_height / 512 # 256
 
-                ###### test #####
-                #binary_mask_ori_size = cv2.resize(binary_mask, (original_width, original_height))
-                #cv2.imwrite("/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/temp/binary_mask_ori_size.jpg",binary_mask_ori_size)
-                # 색상 지정 (예: 빨간색)
-                #color = (0, 0, 255)  # BGR 순서 (파,초,빨)
-                # 마스크를 색상 채널 3개로 확장
-                #colored_mask = np.zeros_like(original_image)
-                #colored_mask[binary_mask_ori_size > 0] = color
-                # 투명도 설정
-                #alpha = 0.6  # 0=완전투명, 1=불투명
-                # 오버레이 합성
                 img_np = np.array(original_image)
                 img_bgr = cv2.cvtColor(img_np, cv2.COLOR_RGB2BGR)
-                #print('====original_image===', img_np.shape)
-                #print('====colored_mask====', colored_mask.shape)
-                #overlayed = cv2.addWeighted(img_bgr, 1, colored_mask, alpha, 0)
-                #cv2.imwrite(f"/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/output/binary_{datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f')[:-3]}.jpg", overlayed.astype(np.uint8))
-                ################
                 
                 # 카메라 위치에 따른 변수 설정
                 cam_location = None
@@ -372,12 +290,10 @@ class ViTADTrainer(BaseTrainer):
                     y_min, y_max = obj_slice[0].start, obj_slice[0].stop
                     x_min, x_max = obj_slice[1].start, obj_slice[1].stop
 
-                    # confidence 계산 (256x256 기준)
+                    # confidence 계산 (512x512 기준)
                     anomaly_region = anomaly_map[0][y_min:y_max, x_min:x_max]
                     region_confidence = round(np.mean(anomaly_region), 4)
                     
-                    # print(f"이상 객체 평균 confidence: {region_confidence:.4f}")
-
                     # 원본 이미지 좌표로 변환
                     x_min = int(x_min * scale_x)
                     x_max = int(x_max * scale_x)
@@ -407,13 +323,9 @@ class ViTADTrainer(BaseTrainer):
                 for directory in output_dir:
                     os.makedirs(directory, exist_ok=True)
                 output_filename = f"{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}_{os.path.splitext(os.path.basename(latest_images[0]))[0]}_boxed_points.png"
-                # output_filename = f"{os.path.splitext(os.path.basename(latest_images[0]))[0]}_boxed_points.png"
-
                     
                 is_any_point_inside = check_points_in_polygon(box_centers, object_masks, cam_location, mask, mask_over_img, output_dir, output_filename)
 
-                # is_any_point_inside = check_points_in_polygon(box_centers, latest_images[0], output_dir, output_filename)
-                
                 if is_any_point_inside:
                     print("=> 1: 이물질이 감지되었습니다.")
                     logger.info("=> 1: 이물질이 감지되었습니다.")
@@ -433,29 +345,6 @@ class ViTADTrainer(BaseTrainer):
             feats_t, feats_s = self.forward(preprocessed_image.unsqueeze(0).cpu())
             anomaly_map, _ = self.evaluator.cal_anomaly_map(feats_t, feats_s, [512, 512]) # 256, 256
             
-            ###########################################################################################
-            # anomaly_map_ = anomaly_map
-            # binary_mask = (np.mean(anomaly_map_, axis=0) > threshold).astype(np.float32)
-            # binary_mask = (np.mean(anomaly_map_, axis=0) > threshold).astype(np.uint8)
-            # binary_mask = Image.fromarray(binary_mask)
-            # binary_mask.save("/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/output/binary_mask.jpg")
-            
-            # mean = torch.tensor([0.485, 0.456, 0.406], device='cpu')
-            # std = torch.tensor([0.229, 0.224, 0.225], device='cpu')
-            # img_rec = preprocessed_image.unsqueeze(0).cpu() * std[:, None, None] + mean[:, None, None]
-            # print(f"img_rec shape: {img_rec.shape}")
-            # # RGB image
-            # # img_rec = Image.fromarray((img_rec * 255).type(torch.uint8).cpu().numpy().transpose(1, 2, 0))
-
-            # anomaly_map_ = anomaly_map_ / anomaly_map_.max()
-            # anomaly_map_ = cm.jet(anomaly_map_)
-            # anomaly_map_ = np.squeeze(anomaly_map_, axis=0)
-            # plt.savefig('/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/output/anomaly_map.png')  # PNG 파일로 저장
-
-            # anomaly_map_ = (anomaly_map_[:, :, :3] * 255).astype('uint8')
-            # anomaly_map_ = Image.fromarray(anomaly_map_)
-            # anomaly_map_.save("/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/output/test.jpg")
-            ##################################################################################################
             anomaly_flag = process_anomaly(self, anomaly_map, latest_images)
             
             # 로그 기록 (모델 이름과 체크포인트 포함, 인퍼런스 결과 기록)
@@ -464,7 +353,6 @@ class ViTADTrainer(BaseTrainer):
             # MQTT 메시지 발행 (결과 기록 포함)
             # mqtt_publish(booth_id, topic, mqtt_host, port, anomaly_flag)
             return anomaly_flag
-
 
 
         """
@@ -500,13 +388,12 @@ class ViTADTrainer(BaseTrainer):
         # result = 0 # 기본값 설정 (정상)
         # results = []
         for image_path in latest_images:
-            logger.info("################################################################################")
             print(f"images: {latest_images}")
             print(f'추론 대상: {image_path}')
             logger.info(f"[Target] Image_path: {image_path}")
             preprocessed_image = preprocess_image(image_path)
             result = run_inference(self, preprocessed_image, [image_path])
+            logger.info("################################################################")
             # results.append(result)
-            print(f"RESULT: {result}") 
-            logger.info(f"RESULT: {result}") 
+            #logger.info(f"RESULT: {result}") 
         return result

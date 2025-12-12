@@ -1,15 +1,9 @@
-
-
-
-
 #!/usr/bin/env python3
 import os
 import shutil
 import datetime
 from pathlib import Path
 import traceback
-
-
 
 def cleanup_old_folders(parent_dir):
     """보관 기간이 지난 폴더 삭제"""
@@ -35,9 +29,6 @@ def cleanup_old_folders(parent_dir):
         except Exception as e:
             traceback.print_exc()
             
-                
-
-
 
 def create_todays_folder(parent_dir):
     """오늘 날짜의 폴더를 생성하고 경로를 반환"""
@@ -54,8 +45,7 @@ def create_todays_folder(parent_dir):
     return target_dir
 
 
-
-parent_dir = "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/inf_result_copy"
+parent_dir = "/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result"
 
 def create_delete_folders(parent_dir):
     for i, (dirpath, dirnames, filenames) in enumerate(os.walk(parent_dir)):

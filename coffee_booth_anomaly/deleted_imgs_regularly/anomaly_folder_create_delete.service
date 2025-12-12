@@ -9,9 +9,10 @@ Type=oneshot
 ## User=sdt
 ## Group=sdt
 
-WorkingDirectory=/home/sdt/workspace/mlmv/liquid_amount
-ExecStart=/home/sdt/workspace/mlmv/liquid_amount/.venv/bin/python3 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/deleted_imgs_regularly/anomaly_folder_create_delete.py
+WorkingDirectory=/home/sdt/workspace/mlmv/anomaly
+ExecStart=/home/sdt/workspace/mlmv/anomaly/anomaly_venv/bin/python3 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/deleted_imgs_regularly/anomaly_folder_create_delete.py
 Restart=no
+StandardError=file:/var/log/anomaly_folder_delete_error.log
 #ExecStop=/bin/kill $MAINPID
 
 [Install]
