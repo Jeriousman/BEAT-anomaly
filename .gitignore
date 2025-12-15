@@ -10,7 +10,7 @@ __pycache__
 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_left/*
 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_right/*
 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/visa/*
-/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result/*
+
 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result_old/*
 
 
@@ -65,7 +65,10 @@ right_mask.jpg
 25_11_21_data.zip
 25_11_28_train_data
 25_12_02_train_data
-
+coffee_booth_anomaly/logs/
+coffee_booth_anomaly/data/beat_center/
+coffee_booth_anomaly/data/beat_right/
+coffee_booth_anomaly/data/beat_left/
 !coffee_booth_anomaly/
 coffee_booth_anomaly/300e_abnormal/
 coffee_booth_anomaly/300e_normal/

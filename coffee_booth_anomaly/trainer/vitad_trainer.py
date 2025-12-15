@@ -162,7 +162,7 @@ class ViTADTrainer(BaseTrainer):
             마스크 이미지를 참고하여 마스크 범위 안에 detect된 모든 object가 어느 비율로 겹치는지 확인
             object 픽셀 면적의 10% 이상이 마스크와 겹치는 객체가 하나라도 있다면 결과를 시각화합니다.
             """
-            threshold_ratio = 0.30
+            threshold_ratio = 0.40
 
             results = []
             for obj_mask, bbox in zip(object_masks, box_centers):
