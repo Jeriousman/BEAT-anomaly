@@ -1,0 +1,20 @@
+[Unit]
+Description=Creating a saving folder everyday a day before
+
+
+[Service]
+Type=oneshot
+# 실행할 파이썬 스크립트의 절대 경로
+
+## User=sdt
+## Group=sdt
+
+WorkingDirectory=/home/sdt/workspace/mlmv/anomaly
+ExecStart=/home/sdt/workspace/mlmv/anomaly/anomaly_venv/bin/python3 /home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/deleted_imgs_regularly/anomaly_folder_create_delete.py
+Restart=no
+StandardError=file:/var/log/anomaly_folder_delete_error.log
+#ExecStop=/bin/kill $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+                                       

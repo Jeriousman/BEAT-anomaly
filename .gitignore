@@ -3,30 +3,41 @@
 __pycache__
 *.pyc
 
+/runs
+/anomaly_venv
+/logs
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_center/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_left/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/beat_right/*
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/visa/*
+
+/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly/data/result_old/*
+
+
 _collect_dataset/
 1/
 2/
-
+.vscode/
 anomaly/
 ader/
 dataset_1300/
 dataset_1300_strict/
 dataset_before/
-
+25_11_21_data/
 ##venv
 venv/
 test/
 guro_left/
 guro_right/
 hojun_venv/
-
-
-
+25_11_17_test_Data/
+cenan_left_copy/
+cenan_right/output_img_anomaly_copy/
 ##left side model
 !cenan_left/
 cenan_left/300e_abnormal/
 cenan_left/300e_normal/
-
+cenan_left/data/
 cenan_left/databackup/
 cenan_left/data/beat_anomaly_manual/
 cenan_left/data/beat_data_collection/
@@ -39,6 +50,7 @@ cenan_left/runs/
 
 ##right side model
 !cenan_right/
+cenan_right/data/
 cenan_right/data/beat_anomaly_manual/
 cenan_right/data/beat_data_collection/
 cenan_right/data/visa/
@@ -50,3 +62,25 @@ cenan_right/runs/
 
 left_mask.jpg
 right_mask.jpg
+25_11_21_data.zip
+25_11_28_train_data
+25_12_02_train_data
+coffee_booth_anomaly/logs/
+coffee_booth_anomaly/data/beat_center/
+coffee_booth_anomaly/data/beat_right/
+coffee_booth_anomaly/data/beat_left/
+!coffee_booth_anomaly/
+coffee_booth_anomaly/300e_abnormal/
+coffee_booth_anomaly/300e_normal/
+coffee_booth_anomaly/databackup/
+coffee_booth_anomaly/data/beat_anomaly_manual/
+coffee_booth_anomaly/data/beat_data_collection/
+coffee_booth_anomaly/data/visa/
+coffee_booth_anomaly/output/
+coffee_booth_anomaly/output_img_normal/
+cenan_coffee_booth_anomalyleft/output_img_anomaly/
+coffee_booth_anomaly/runs/
+coffee_booth_anomaly/data/beat_original/
+coffee_booth_anomaly/data/dayeonhojun/
+coffee_booth_anomaly/output_img_anomaly/
+coffee_booth_anomaly/output_img_normal/

@@ -1,0 +1,18 @@
+[Unit]
+Description=Create folder of tomorrow and delete folders from two weeks ago.
+
+
+
+[Timer]
+
+## 매일 0시 0분 1초에 실행 
+OnCalendar=*-*-* 00:00:01
+## 시스템이 재부팅되거나 꺼져 있는 동안 놓친 실행이 있다면 부팅 후 바로 실행
+Persistent=true
+## 부팅 후 1분 뒤에 무조건 한 번 실행 
+OnBootSec=5s
+# 서비스가 마지막으로 활성화(실행 완료)된 시점부터 2주(14일) 뒤에 실행
+# OnUnitActiveSec=2w
+
+[Install]
+WantedBy=timers.target

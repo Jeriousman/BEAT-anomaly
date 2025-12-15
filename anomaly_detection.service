@@ -1,0 +1,16 @@
+
+[Unit]
+Description=Main anomaly detection application service
+After=network.target
+
+[Service]
+Type=simple
+
+WorkingDirectory=/home/sdt/workspace/mlmv/anomaly/coffee_booth_anomaly
+ExecStart=/home/sdt/workspace/mlmv/anomaly/anomaly_venv/bin/python3 run.py -m infer
+StandardError=file:/var/log/anomaly_detection_error.log
+Restart=on-failure
+ExecStop=/bin/kill $MAINPID
+
+[Install]
+WantedBy=multi-user.target
